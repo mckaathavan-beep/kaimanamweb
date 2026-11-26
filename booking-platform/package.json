@@ -1,0 +1,18 @@
+{
+  "name": "kaimanam-booking",
+  "version": "1.0.0",
+  "description": "Table reservation platform with live availability and admin back office for Kai Manam",
+  "main": "src/server.js",
+  "type": "commonjs",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  },
+  "license": "UNLICENSED",
+  "private": true
+}

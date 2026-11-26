@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#19130f">
+  <title>Reserve a Table · Kai Manam Chennai</title>
+  <meta name="description" content="Book a table at Kai Manam — Chettinad and South Indian home-style food at Gopalapuram and Akkarai (ECR), Chennai. Live availability, instant confirmation.">
+  <meta property="og:title" content="Reserve a table at Kai Manam">
+  <meta property="og:description" content="Live table availability at both Chennai outlets. Instant confirmation.">
+  <link rel="icon" href="/assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<a class="skip" href="#book">Skip to booking</a>
+<div class="topbar"><div class="shell"><span>Chennai</span><span>•</span><span>South Indian · Chettinad · Biryani</span><span>•</span><span><b>Instant</b> table confirmation</span></div></div>
+
+<header class="site">
+  <div class="shell nav">
+    <a class="brand" href="/" aria-label="Kai Manam home">
+      <img src="/assets/logo.png" alt="" width="48" height="48"><div><strong>Kai Manam</strong><span>Table reservations</span></div>
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="navlinks">☰</button>
+    <nav class="navlinks" id="navlinks" aria-label="Main">
+      <a href="#outlets">Our outlets</a>
+      <a href="#manage">Manage booking</a>
+      <a href="https://www.swiggy.com/city/chennai/kai-manam-gopalapuram-rest266165" rel="noopener" target="_blank">Order online ↗</a>
+      <a class="btn btn-primary btn-sm" href="#book">Reserve a table</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" id="book">
+  <div class="shell hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow">Dine with us</span>
+      <h1>Save your seat at the <em>table.</em></h1>
+      <p class="lede">Choose your outlet, see what's open in real time and get an instant confirmation. Home-style Chettinad and South Indian food, kept warm for you.</p>
+      <ul class="perks">
+        <li><span class="dot" aria-hidden="true">✓</span><div><b>Live availability</b>Slots you see are slots we can seat. No waiting for a call-back.</div></li>
+        <li><span class="dot" aria-hidden="true">✓</span><div><b>Two Chennai outlets</b>Gopalapuram and Akkarai on East Coast Road.</div></li>
+        <li><span class="dot" aria-hidden="true">✓</span><div><b>Easy changes</b>Cancel online with your reference number, or call the outlet.</div></li>
+      </ul>
+    </div>
+
+    <div class="card" id="bookingCard" aria-live="polite">
+      <ol class="steps" id="steps" aria-label="Progress">
+        <li class="on">1 · Find a table</li><li>2 · Your details</li><li>3 · Confirmed</li>
+      </ol>
+      <div id="stepBody"><div class="skeleton" style="height:180px"></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="block paper" id="outlets">
+  <div class="shell">
+    <div class="head"><span class="eyebrow">Come say vanakkam</span><h2>Two places to find the manam.</h2>
+      <p class="lede">Groups larger than our online limit are welcome too. Just call the outlet and we'll arrange the seating.</p></div>
+    <div class="outlet-grid" id="outletCards"></div>
+  </div>
+</section>
+
+<section class="block" id="manage">
+  <div class="shell manage">
+    <div><span class="eyebrow">Already booked?</span><h2 style="margin:12px 0 14px">Manage your booking.</h2>
+      <p class="lede">Enter the reference from your confirmation and the mobile number you booked with to view or cancel your reservation.</p></div>
+    <div class="card" id="manageCard">
+      <form id="lookupForm" novalidate>
+        <div class="field"><label for="mRef">Booking reference</label><input id="mRef" type="text" placeholder="KM-ABC234" autocomplete="off" autocapitalize="characters" maxlength="12" required></div>
+        <div class="field"><label for="mPhone">Mobile number</label><input id="mPhone" type="tel" inputmode="tel" placeholder="98765 43210" autocomplete="tel" required></div>
+        <div id="manageMsg"></div>
+        <button class="btn btn-dark" type="submit">Find my booking</button>
+      </form>
+      <div id="manageResult"></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site">
+  <div class="shell">
+    <div class="top">
+      <div><strong style="font:400 1.3rem 'DM Serif Display',serif;color:#fff">Kai Manam</strong><br>Food that feels like home · Chennai</div>
+      <div>Gopalapuram · <a id="f1" href="tel:+919150610191">+91 91506 10191</a><br>Akkarai / ECR · <a id="f2" href="tel:+919841969723">+91 98419 69723</a></div>
+      <div><a href="https://www.instagram.com/kaimanam_dineinandtakeaway/" rel="noopener" target="_blank">Instagram ↗</a><br><a href="/admin/">Staff sign-in</a></div>
+    </div>
+    <div class="bot">© <span id="yr"></span> Kai Manam. Reservations are held for 15 minutes after the booked time. Your details are used only to manage your booking.</div>
+  </div>
+</footer>
+<a class="float" id="waFloat" href="https://wa.me/919150610191" target="_blank" rel="noopener">WhatsApp us</a>
+<div class="toast" id="toast" role="status"></div>
+<script src="/assets/book.js"></script>
+</body>
+</html>
