@@ -4,6 +4,8 @@ var SUFFIX='</body></html>';
 var FONT='https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=DM+Sans:wght@400;500;700&display=swap';
 var CLOSE_S='<'+'/script>';
 var S=JSON.parse(document.getElementById('site-data').textContent);
+function applyTheme(){var q=(location.search.match(/theme=(\w+)/)||[])[1];document.documentElement.dataset.theme=q||S.theme||'maroon'}
+applyTheme();
 
 var $=function(id){return document.getElementById(id)};
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -250,7 +252,7 @@ function startDesk(db){
   },function(){});
 }
 window.__ready=fetch('/api/content',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){
-  if(j&&j.text&&j.images){Object.keys(j).forEach(function(k){S[k]=j[k]});renderAll()}
+  if(j&&j.text&&j.images){Object.keys(j).forEach(function(k){S[k]=j[k]});applyTheme();renderAll()}
 }).catch(function(){});
 window.__adminStart=function(token){
   return window.__ready.then(function(){
@@ -391,6 +393,7 @@ function initEditor(art,assets){
   }
   function tabText(){
     var wrap=h('div',{class:'agrid'}),T=S.text;
+    wrap.appendChild(h('div',{class:'acard'},[h('h3',{text:'Colour theme'}),h('div',{class:'arow'},[['maroon','Dark maroon'],['coffee','Coffee bean'],['forest','Forest green']].map(function(t){return mini(t[1],function(){S.theme=t[0];applyTheme();touch();redraw()},S.theme===t[0]||(!S.theme&&t[0]==='maroon')?'primary':'')}))]));
     [['tag','Small label above the name',1],['lead','Home introduction',3],['about1','About Shakila, paragraph 1',4],['about2','About Shakila, paragraph 2',3],['salon','Salon description',4],['bookIntro','Booking introduction',3]].forEach(function(r){wrap.appendChild(fld(r[1],T[r[0]],function(v){T[r[0]]=v},{area:1,rows:r[2]}))});
     return wrap;
   }
