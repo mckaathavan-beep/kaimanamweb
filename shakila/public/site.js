@@ -4,7 +4,7 @@ var SUFFIX='</body></html>';
 var FONT='https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=DM+Sans:wght@400;500;700&display=swap';
 var CLOSE_S='<'+'/script>';
 var S=JSON.parse(document.getElementById('site-data').textContent);
-function applyTheme(){var q=(location.search.match(/theme=(\w+)/)||[])[1];document.documentElement.dataset.theme=q||S.theme||'maroon'}
+function applyTheme(){var q=(location.search.match(/theme=(\w+)/)||[])[1];document.documentElement.dataset.theme=q||S.theme||'gold'}
 applyTheme();
 
 var $=function(id){return document.getElementById(id)};
@@ -251,6 +251,22 @@ function startDesk(db){
     });
   },function(){});
 }
+function renderReviews(){var el=document.getElementById('rv');if(!el||!(S.reviews&&S.reviews.length))return;
+ document.getElementById('reviews').hidden=false;
+ el.innerHTML=S.reviews.map(function(r){return '<figure class="rv"><div class="stars" aria-label="5 stars">★★★★★</div><blockquote>'+esc(r.t)+'</blockquote><figcaption><b>'+esc(r.n)+'</b><span>'+esc(r.s||'')+' · Google review</span></figcaption></figure>'}).join('');
+ document.querySelectorAll('.js-maps').forEach(function(a){a.href=S.contact.maps});
+}
+renderReviews();
+var _ra=renderAll;renderAll=function(){_ra();renderReviews();reveal()};
+(function(){var lb=document.getElementById('lb');if(!lb)return;var im=lb.querySelector('img'),cp=lb.querySelector('p');
+ document.addEventListener('click',function(e){var f=e.target.closest('#gallery figure');
+  if(f){var i=f.querySelector('img');im.src=i.src;im.alt=i.alt;cp.textContent=i.alt;lb.hidden=false;return}
+  if(!lb.hidden&&(e.target===lb||e.target.closest('.lbx')))lb.hidden=true});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape')lb.hidden=true})})();
+function reveal(){if(!('IntersectionObserver' in window))return;
+ var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.08});
+ document.querySelectorAll('.head,.pk,.mini,.cc,.look,.rv,.door,#gallery figure,.about .wrap>*').forEach(function(n){if(!n.classList.contains('rvl')){n.classList.add('rvl');io.observe(n)}})}
+reveal();
 window.__ready=fetch('/api/content',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){
   if(j&&j.text&&j.images){Object.keys(j).forEach(function(k){S[k]=j[k]});applyTheme();renderAll()}
 }).catch(function(){});
@@ -393,7 +409,7 @@ function initEditor(art,assets){
   }
   function tabText(){
     var wrap=h('div',{class:'agrid'}),T=S.text;
-    wrap.appendChild(h('div',{class:'acard'},[h('h3',{text:'Colour theme'}),h('div',{class:'arow'},[['maroon','Dark maroon'],['coffee','Coffee bean'],['forest','Forest green']].map(function(t){return mini(t[1],function(){S.theme=t[0];applyTheme();touch();redraw()},S.theme===t[0]||(!S.theme&&t[0]==='maroon')?'primary':'')}))]));
+    wrap.appendChild(h('div',{class:'acard'},[h('h3',{text:'Colour theme'}),h('div',{class:'arow'},[['gold','Coffee &amp; gold'],['maroon','Dark maroon'],['coffee','Coffee bean'],['forest','Forest green']].map(function(t){return mini(t[1],function(){S.theme=t[0];applyTheme();touch();redraw()},S.theme===t[0]||(!S.theme&&t[0]==='gold')?'primary':'')}))]));
     [['tag','Small label above the name',1],['lead','Home introduction',3],['about1','About Shakila, paragraph 1',4],['about2','About Shakila, paragraph 2',3],['salon','Salon description',4],['bookIntro','Booking introduction',3]].forEach(function(r){wrap.appendChild(fld(r[1],T[r[0]],function(v){T[r[0]]=v},{area:1,rows:r[2]}))});
     return wrap;
   }
