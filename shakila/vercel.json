@@ -1,6 +1,6 @@
 {
   "cleanUrls": true,
   "outputDirectory": "public",
-  "rewrites": [{ "source": "/admin", "destination": "/index.html" }],
+  "rewrites": [{ "source": "/admin", "destination": "/" }],
   "headers": [{ "source": "/admin", "headers": [{ "key": "Cache-Control", "value": "no-store" }] }]
 }
