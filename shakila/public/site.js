@@ -474,3 +474,22 @@ function initEditor(art,assets){
   document.body.appendChild(fab);
 }
 })();
+
+(function(){
+if(!/^\/admin/.test(location.pathname))return;
+var m=document.createElement('meta');m.name='robots';m.content='noindex,nofollow';document.head.appendChild(m);
+document.title='Admin - Makeup by Shakila';
+var lock=document.createElement('div');lock.className='lock';lock.id='lock';
+lock.innerHTML='<form id="lf"><h1>Admin login</h1><input id="pw" type="password" placeholder="Admin password" autocomplete="current-password" required><button>Open editor</button><p id="le"></p></form>';
+document.body.appendChild(lock);
+var lf=document.getElementById('lf'),le=document.getElementById('le');
+function go(tok){lock.remove();window.__adminStart(tok)}
+var t=null;try{t=sessionStorage.getItem('adm')}catch(e){}
+if(t)go(t);
+lf.addEventListener('submit',function(e){e.preventDefault();le.textContent='';
+ fetch('/api/login',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({password:document.getElementById('pw').value})})
+ .then(function(r){return r.json().then(function(j){return [r.ok,j]})}).then(function(x){
+   if(!x[0]){le.textContent=x[1].error||'Wrong password';return}
+   try{sessionStorage.setItem('adm',x[1].token)}catch(e){}go(x[1].token)}).catch(function(){le.textContent='Network error'})});
+})();
+document.addEventListener('error',function(e){if(e.target&&e.target.tagName==='IMG')e.target.style.visibility='hidden'},true);
