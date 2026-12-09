@@ -1,0 +1,489 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Makeup by Shakila · Bridal Makeup & Beauty Salon, Madurai</title><meta name="description" content="Bridal makeup, groom makeup, mehendi, hair and beauty salon services in Madurai by Makeup by Shakila and Divine Beauty. Book on WhatsApp."><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=DM+Sans:wght@400;500;700&display=swap"><style>/* Layout: clean, bright and playful. Soft rose-white ground, ink type, bubblegum-pink / lilac / peach blocks, pill controls, rounded bento photos with tilted stickers. */
+:root{
+  --bg:#fff8fa; --surf:#ffffff; --ink:#1c1222; --mute:#6c6074; --pink:#e5367f; --pinkd:#c4226a; --lilac:#ece3ff; --peach:#ffe5d6; --blush:#ffe6ef; --line:#eadde4; --green:#25d366;
+  --disp:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif; --body:"DM Sans",system-ui,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6;margin:0;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+h1,h2,h3,h4{font-family:var(--disp);font-weight:700;margin:0;line-height:1.02;letter-spacing:-.02em;text-wrap:balance}
+em{font-style:normal;color:var(--pink)}
+.eyebrow,.pill{display:inline-block;font-size:.76rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--pinkd);background:var(--blush);padding:6px 14px;border-radius:99px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:60}
+
+body>header{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(255,248,250,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);height:64px}
+body>header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:100%}
+.logo{font-family:var(--disp);font-weight:800;font-size:1.3rem;letter-spacing:-.02em;white-space:nowrap}
+.logo b{color:var(--pink)}
+.tabs{display:flex;background:#fff;border:1.5px solid var(--ink);border-radius:99px;padding:3px;gap:2px}
+.tab{padding:7px 20px;border-radius:99px;font-size:.86rem;font-weight:600;color:var(--ink);transition:all .2s}
+.tab.on{background:var(--ink);color:#fff}
+.btn{display:inline-block;border:1.5px solid var(--ink);color:var(--ink);padding:13px 26px;font-size:.92rem;font-weight:600;background:transparent;cursor:pointer;border-radius:99px;transition:transform .2s,background .2s,color .2s;text-align:center}
+.btn:hover{transform:translateY(-2px);background:var(--ink);color:#fff}
+.btn.fill{background:var(--pink);border-color:var(--pink);color:#fff}
+.btn.fill:hover{background:var(--ink);border-color:var(--ink)}
+.btn.sm{padding:9px 18px;font-size:.84rem}
+@media(max-width:600px){.hbook{display:none}.lg{display:none}.tab{padding:7px 16px}}
+
+/* hero */
+.hero2{padding-block:48px 70px;overflow:hidden}
+.hero2 .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center}
+.hero2 h1{font-size:clamp(3.2rem,9vw,7.2rem);font-weight:800;margin:22px 0 20px;letter-spacing:-.04em;line-height:.95}
+.hl{display:inline-block;color:var(--pink);position:relative;white-space:nowrap}
+.hl::after{content:"";position:absolute;left:-2%;right:-2%;bottom:.04em;height:.26em;background:var(--lilac);z-index:-1;border-radius:99px;transform:rotate(-1.5deg)}
+.lead{color:var(--mute);font-size:1.12rem;max-width:44ch;margin:0 0 28px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.mstats{display:flex;gap:34px;flex-wrap:wrap;margin-top:36px}
+.mstats b{display:block;font-family:var(--disp);font-size:2rem;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.mstats small{font-size:.8rem;color:var(--mute)}
+.bento{position:relative;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:230px 200px 160px;gap:14px;max-width:540px;width:100%;margin-inline:auto;min-width:0}
+.bento figure{margin:0;overflow:hidden;border-radius:28px;background:var(--lilac)}
+.bento img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s}
+.bento figure:hover img{transform:scale(1.06)}
+.bt1{grid-row:1/3;border-radius:200px 200px 28px 28px!important}
+.bt2{grid-row:1}
+.bt3{grid-row:2/4}
+.bt4{grid-column:1;grid-row:3}
+.bt2{border-radius:28px 28px 28px 120px!important}
+.sticker{position:absolute;z-index:3;background:#fff;border:1.5px solid var(--ink);border-radius:99px;padding:8px 16px;font-weight:700;font-size:.84rem;box-shadow:4px 4px 0 var(--ink)}
+.s1{left:-8px;top:46%;transform:rotate(-6deg);background:var(--peach)}
+.s2{right:-6px;bottom:12%;transform:rotate(5deg);background:var(--lilac)}
+@media(max-width:860px){.hero2 .wrap{grid-template-columns:1fr}.bento{grid-template-rows:200px 170px 140px}}
+
+.ticker{background:var(--ink);color:#fff;overflow:hidden;white-space:nowrap;transform:rotate(-1deg);margin:10px -10px}
+.ticker div{display:inline-block;padding:14px 0;animation:tick 40s linear infinite;font-family:var(--disp);font-weight:700;font-size:1.3rem}
+.ticker span{margin:0 22px}.ticker span::after{content:"✿";margin-left:44px;color:var(--pink);font-size:1rem}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+section{padding-block:88px}
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:44px}
+.head h2{font-size:clamp(2.3rem,5.6vw,4rem);font-weight:800}
+.head p{max-width:40ch;color:var(--mute);margin:0}
+
+/* two doors */
+.doors{padding-block:64px 24px}
+.door-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.door{border:1.5px solid var(--ink);border-radius:32px;color:var(--ink);text-align:left;padding:26px;cursor:pointer;display:grid;gap:8px;min-width:0;transition:transform .25s,box-shadow .25s;box-shadow:0 0 0 var(--ink);font:inherit}
+.door:nth-child(1){background:var(--blush)}.door:nth-child(2){background:var(--lilac)}
+.door:hover{transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--ink)}
+.door .arch{aspect-ratio:16/10;border-radius:22px;overflow:hidden;display:block}
+.door .arch img{width:100%;height:100%;object-fit:cover;display:block}
+.door .dt{font-family:var(--disp);font-weight:800;font-size:2.2rem;letter-spacing:-.02em;margin-top:10px;line-height:1.05}
+.door .dd{color:var(--mute);font-size:.95rem}
+.door .go{font-weight:700;color:var(--pinkd);margin-top:4px}
+@media(max-width:700px){.door-grid{grid-template-columns:1fr}}
+
+/* about */
+.about .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
+.portrait{max-width:420px;width:100%;aspect-ratio:1;border-radius:46% 54% 50% 50%/55% 45% 55% 45%;overflow:hidden;background:var(--peach);border:1.5px solid var(--ink);box-shadow:8px 8px 0 var(--lilac)}
+.portrait img{width:100%;height:100%;object-fit:cover;display:block}
+.about h2{font-size:clamp(2.3rem,5vw,3.6rem);font-weight:800;margin:16px 0 18px}
+.about p{color:var(--mute);max-width:54ch}
+.stats{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px}
+.stats div{background:#fff;border:1.5px solid var(--ink);border-radius:20px;padding:14px 20px}
+.stats b{display:block;font-family:var(--disp);font-size:2rem;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.stats small{font-size:.8rem;color:var(--mute)}
+@media(max-width:860px){.about .wrap{grid-template-columns:1fr;gap:36px}.portrait{margin-inline:auto;max-width:320px}}
+
+/* panels */
+.panel-title{padding-block:22px 6px}
+.panel-title .wrap{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.panel-title b{font-family:var(--disp);font-weight:800;font-size:1.5rem;letter-spacing:-.02em}
+.panel section{scroll-margin-top:84px}
+
+.studio{background:var(--blush);border-radius:40px;margin-inline:max(10px,env(safe-area-inset-left,0px))}
+.looks{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.look .ph{aspect-ratio:4/5;border-radius:26px;overflow:hidden;border:1.5px solid var(--ink);background:#fff}
+.look .ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s}
+.look:hover img{transform:scale(1.05)}
+.look h3{font-size:1.6rem;margin:16px 0 6px}
+.look p{color:var(--mute);margin:0 0 10px;font-size:.95rem}
+.look .price{font-size:.8rem;font-weight:700;color:var(--pinkd)}
+@media(max-width:860px){.looks{grid-template-columns:1fr;max-width:420px;margin-inline:auto}}
+.addons{margin-top:44px;display:flex;flex-wrap:wrap;gap:10px}
+.addons div{background:#fff;border:1.5px solid var(--ink);border-radius:20px;padding:12px 18px;font-weight:700;font-family:var(--disp)}
+.addons small{display:block;font-family:var(--body);font-weight:400;font-size:.8rem;color:var(--mute)}
+
+/* packages */
+.pk-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;align-items:stretch}
+.pk{background:#fff;border:1.5px solid var(--ink);border-radius:28px;padding:26px 22px;display:flex;flex-direction:column;gap:14px;min-width:0;position:relative}
+.pk:nth-child(1){background:var(--peach)}.pk:nth-child(2){background:var(--lilac)}.pk:nth-child(3){background:var(--blush)}
+.pk.feat{background:var(--ink);color:#fff}
+.pk-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.pk .eyebrow{background:rgba(255,255,255,.7);color:var(--ink)}
+.pk.feat .eyebrow{background:rgba(255,255,255,.15);color:#fff}
+.pk-tag{font-size:.72rem;font-weight:700;background:var(--pink);color:#fff;padding:4px 12px;border-radius:99px;transform:rotate(3deg)}
+.pk-name{font-family:var(--disp);font-weight:800;font-size:2.3rem;line-height:1;letter-spacing:-.03em}
+.pk-price{font-family:var(--disp);font-weight:800;font-size:2.1rem;color:var(--pinkd);line-height:1;font-variant-numeric:tabular-nums}
+.pk.feat .pk-price{color:#ff9cc4}
+.pk-br{display:flex;gap:6px;flex-wrap:wrap}
+.pk-br span{font-size:.74rem;font-weight:600;background:rgba(255,255,255,.75);border-radius:99px;padding:3px 10px}
+.pk.feat .pk-br span{background:rgba(255,255,255,.14)}
+.pk ul,.mini ul,.cc ul{list-style:none;margin:0;padding:0;font-size:.93rem;flex:1}
+.pk li,.mini li,.cc li{padding:7px 0 7px 24px;border-top:1px dashed rgba(28,18,34,.2);position:relative}
+.pk.feat li{border-color:rgba(255,255,255,.25)}
+.pk li::before,.mini li::before,.cc li::before{content:"✓";position:absolute;left:0;color:var(--pink);font-weight:700;top:7px}
+.pk .btn{border-color:currentColor}
+.pk.feat .btn.fill{border-color:var(--pink)}
+.sub-head{margin:60px 0 22px}
+.sub-head.first{margin-top:0}
+.sub-head h3{font-size:clamp(1.8rem,4vw,2.6rem);font-weight:800}
+.mini-grid,.cc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.mini,.cc{border:1.5px solid var(--ink);border-radius:26px;padding:22px;display:flex;flex-direction:column;gap:12px;min-width:0;background:#fff}
+.mini-h,.ct{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.mini h4,.cc h4{font-size:1.35rem;font-weight:700;margin:0;line-height:1.15}
+.mini-h b,.ct b{font-family:var(--disp);font-weight:800;font-size:1.6rem;color:var(--pinkd);font-variant-numeric:tabular-nums}
+.cd{font-size:.82rem;font-weight:700;color:var(--ink);background:var(--lilac);align-self:flex-start;padding:3px 12px;border-radius:99px}
+.cc summary{cursor:pointer;font-size:.82rem;font-weight:700;color:var(--pinkd);padding:4px 0;list-style:none}
+.cc summary::-webkit-details-marker{display:none}
+.cc summary::after{content:" +"}
+.cc details[open] summary::after{content:" −"}
+.terms{margin-top:60px;border:1.5px dashed var(--ink);border-radius:28px;padding:26px;background:#fff}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px 34px;margin-top:16px}
+.tgrid div{display:grid;gap:2px;font-size:.92rem;color:var(--mute)}
+.tgrid b{color:var(--ink)}
+.terms p{margin:12px 0 0;color:var(--mute)}
+.noref{font-family:var(--disp);font-weight:800;color:var(--pinkd)!important;font-size:1.2rem;letter-spacing:-.01em}
+.packages{background:transparent}
+.comp{margin-top:26px}
+.chips2{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chips2 span{background:var(--peach);border:1.5px solid var(--ink);border-radius:99px;padding:6px 16px;font-size:.88rem;font-weight:600}
+
+/* portfolio */
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}
+.grid figure{margin:0;overflow:hidden;position:relative;min-width:0;background:var(--lilac);border-radius:26px;border:1.5px solid var(--ink)}
+.grid img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s}
+.grid figure:hover img{transform:scale(1.06)}
+.grid figcaption{position:absolute;left:12px;bottom:12px;background:#fff;border:1.5px solid var(--ink);border-radius:99px;padding:4px 14px;font-size:.8rem;font-weight:700}
+.g1{grid-column:span 5;aspect-ratio:4/5}.g2{grid-column:span 4;aspect-ratio:4/5}.g3{grid-column:span 3;aspect-ratio:3/5}
+.g4{grid-column:span 3;aspect-ratio:1}.g5{grid-column:span 4;aspect-ratio:1}.g6{grid-column:span 5;aspect-ratio:1.2}
+@media(max-width:700px){.g1,.g2,.g3,.g4,.g5,.g6{grid-column:span 6;aspect-ratio:4/5}.g1,.g6{grid-column:span 12}}
+.note{margin-top:20px;font-size:.84rem;color:var(--mute)}
+.bts{display:flex;gap:22px;flex-wrap:wrap;justify-content:center;margin-top:56px}
+.bts a{text-align:center;width:120px}
+.bts img{width:120px;height:120px;border-radius:50%;object-fit:cover;border:1.5px solid var(--ink);box-shadow:4px 4px 0 var(--pink);display:block}
+.bts span{display:block;margin-top:12px;font-size:.84rem;font-weight:600}
+
+/* academy */
+.academy{background:var(--lilac);border-radius:40px;margin-inline:max(10px,env(safe-area-inset-left,0px))}
+
+/* salon */
+.salon .wrap{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.salon img{width:100%;border-radius:32px;border:1.5px solid var(--ink);box-shadow:8px 8px 0 var(--peach);display:block}
+.salon h2{font-size:clamp(2.3rem,5vw,3.6rem);font-weight:800;margin:16px 0 14px}
+.salon p{color:var(--mute);max-width:46ch;margin:0 0 24px}
+.salon p b{color:var(--ink)}
+@media(max-width:860px){.salon .wrap{grid-template-columns:1fr;gap:32px}}
+
+/* price menu */
+.menu{padding-bottom:140px;padding-top:30px}
+.tools{display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:20px}
+.search{flex:1 1 260px;max-width:420px;background:#fff;border:1.5px solid var(--ink);border-radius:99px;display:flex;align-items:center;gap:10px;padding:4px 18px}
+.search input{flex:1;background:transparent;border:0;color:var(--ink);font:inherit;padding:8px 0;min-width:0}
+.search input:focus-visible{outline:none}
+.tip{font-size:.84rem;color:var(--mute)}
+.catbar{position:sticky;top:calc(env(safe-area-inset-top,0px) + 64px);z-index:40;background:rgba(255,248,250,.94);backdrop-filter:blur(10px);margin-inline:calc(-1 * max(20px,env(safe-area-inset-left,0px)));padding-inline:max(20px,env(safe-area-inset-left,0px));overflow-x:auto;display:flex;gap:8px;padding-block:12px;scrollbar-width:none;border-bottom:1px solid var(--line)}
+.catbar::-webkit-scrollbar{display:none}
+.catbar a{flex:none;border:1.5px solid var(--ink);border-radius:99px;padding:6px 16px;font-size:.84rem;font-weight:600;background:#fff;white-space:nowrap}
+.catbar a:hover{background:var(--blush)}
+.catbar a.on{background:var(--ink);color:#fff}
+.cat{margin-top:52px;scroll-margin-top:150px}
+.cat header{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding-bottom:10px}
+.cat h3{font-size:clamp(1.9rem,4.4vw,2.8rem);font-weight:800}
+.cat .from{font-size:.8rem;font-weight:700;background:var(--peach);padding:4px 14px;border-radius:99px;border:1.5px solid var(--ink)}
+.cat .sub{color:var(--mute);font-size:.9rem;margin:0 0 6px}
+.rows{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-top:12px}
+.row{display:flex;align-items:center;gap:12px;width:100%;background:#fff;border:1.5px solid var(--line);border-radius:18px;color:var(--ink);font:inherit;text-align:left;padding:13px 16px;cursor:pointer;transition:all .2s;min-width:0}
+.row:hover{border-color:var(--ink);transform:translateY(-1px)}
+.row .nm{font-weight:500;min-width:0;flex:1}
+.row .dots{display:none}
+.row .pr{font-family:var(--disp);font-weight:800;font-size:1.1rem;color:var(--pinkd);white-space:nowrap;font-variant-numeric:tabular-nums}
+.row .tick{width:22px;height:22px;border:1.5px solid var(--ink);border-radius:50%;flex:none;display:grid;place-items:center;font-size:.72rem;color:transparent;transition:all .2s}
+.row[aria-pressed="true"]{background:var(--blush);border-color:var(--pink)}
+.row[aria-pressed="true"] .tick{background:var(--pink);border-color:var(--pink);color:#fff}
+.row[hidden]{display:none}
+@media(max-width:760px){.rows{grid-template-columns:1fr}}
+.empty{margin-top:40px;color:var(--mute);display:none}.empty.show{display:block}
+
+.bill{position:fixed;left:0;right:0;bottom:0;z-index:55;background:var(--ink);color:#fff;padding:12px max(20px,env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left,0px));display:none;border-radius:24px 24px 0 0}
+.bill.show{display:block}
+.bill .in{max-width:1180px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.bill .tot{font-size:.82rem;color:#d8cde0}
+.bill .tot b{display:block;font-family:var(--disp);font-weight:800;font-size:1.6rem;color:#fff;line-height:1.1;font-variant-numeric:tabular-nums}
+.bill .act{display:flex;gap:10px;flex-wrap:wrap}
+.bill .btn{border-color:#fff;color:#fff}.bill .btn.fill{background:var(--pink);border-color:var(--pink)}
+.bill .btn:hover{background:#fff;color:var(--ink)}
+
+/* booking */
+.book{background:var(--peach);border-radius:40px;margin-inline:max(10px,env(safe-area-inset-left,0px))}
+.book .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.book h2{font-size:clamp(2.4rem,5.6vw,4rem);font-weight:800;margin:16px 0 14px}
+.book p{color:#5a4a55;max-width:42ch}
+.wabig{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;background:#fff;border:1.5px solid var(--ink);border-radius:24px;padding:16px 20px;margin-top:24px;box-shadow:5px 5px 0 var(--green)}
+.wabig b{font-family:var(--disp);font-weight:800;font-size:1.9rem;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.wabig small{display:block;font-size:.8rem;font-weight:600;color:var(--mute)}
+.links{margin-top:24px;display:grid;gap:4px;font-size:.95rem}
+.links a,.links div{display:flex;justify-content:space-between;gap:16px;border-bottom:1.5px dashed rgba(28,18,34,.25);padding:10px 0}
+.links a:hover{color:var(--pinkd)}
+form{display:grid;gap:16px;min-width:0;background:#fff;border:1.5px solid var(--ink);border-radius:32px;padding:26px}
+label{display:grid;gap:6px;font-size:.8rem;font-weight:700;color:var(--ink)}
+input,select,textarea{font:inherit;font-size:1rem;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:11px 14px;width:100%;font-weight:400}
+input:focus,select:focus,textarea:focus{border-color:var(--pink);outline:none}
+textarea{resize:vertical;min-height:80px}
+.seg{display:grid;grid-template-columns:1fr 1fr;border:1.5px solid var(--ink);border-radius:99px;padding:3px;background:var(--bg)}
+.segopt{display:block;font-size:.9rem}
+.segopt input{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px}
+.segopt span{display:block;text-align:center;padding:9px 8px;border-radius:99px;font-weight:600;cursor:pointer;transition:all .2s}
+.segopt input:checked+span{background:var(--ink);color:#fff}
+.segopt input:focus-visible+span{outline:3px solid var(--pink);outline-offset:2px}
+.lbl{font-size:.8rem;font-weight:700;margin-bottom:8px}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px}
+.slot{display:block;font-weight:500}
+.slot input{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px}
+.slot span{display:block;text-align:center;border:1.5px solid var(--line);border-radius:99px;padding:8px 6px;font-size:.86rem;cursor:pointer;transition:all .2s;font-variant-numeric:tabular-nums}
+.slot:hover span{border-color:var(--ink)}
+.slot input:checked+span{background:var(--pink);border-color:var(--pink);color:#fff}
+.slot input:focus-visible+span{outline:3px solid var(--pink);outline-offset:2px}
+.slot.off span{opacity:.4;text-decoration:line-through;cursor:not-allowed}
+.pick{background:var(--blush);border-radius:14px;padding:10px 14px;font-size:.88rem;color:var(--mute)}
+.err{color:var(--pinkd);font-size:.88rem;font-weight:600;min-height:1.2em}
+.hint{font-size:.82rem;color:var(--mute)}
+@media(max-width:860px){.book .wrap{grid-template-columns:1fr;gap:36px}}
+.desk{margin-top:56px}
+.deskbox{border:1.5px dashed var(--ink);border-radius:28px;padding:26px;background:#fff}
+.deskbox h3{font-size:1.8rem;margin:10px 0 6px}
+.dform{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:16px 0 6px;align-items:end}
+.dlist{display:grid;gap:8px;margin-top:12px}
+.drow{display:flex;justify-content:space-between;align-items:center;gap:14px;border-bottom:1.5px dashed var(--line);padding:10px 0;font-size:.92rem;flex-wrap:wrap}
+.drow span{min-width:0;overflow-wrap:anywhere}
+
+.wafab{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:54;display:flex;align-items:center;gap:10px;background:var(--green);color:#06240f;padding:11px 18px 11px 14px;border-radius:99px;border:1.5px solid var(--ink);box-shadow:4px 4px 0 var(--ink);font-weight:700;font-size:.86rem;line-height:1.15;transition:transform .2s,bottom .2s}
+.wafab:hover{transform:translate(-2px,-2px)}
+.wafab small{display:block;font-weight:500;font-size:.74rem}
+body.hasbill .wafab{bottom:calc(112px + env(safe-area-inset-bottom,0px))}
+@media(max-width:520px){.wafab span{display:none}.wafab{padding:13px}}
+
+footer{padding-block:56px calc(40px + env(safe-area-inset-bottom,0px));text-align:center;color:var(--mute);font-size:.86rem;line-height:1.9}
+footer .logo{display:block;font-size:2.4rem;color:var(--ink);margin-bottom:6px}
+
+@media(prefers-reduced-motion:reduce){.ticker div{animation:none}html{scroll-behavior:auto}img,.btn,.door{transition:none!important}}
+
+/* gallery: masonry so any photo shape fits */
+.grid{display:block;columns:3 230px;column-gap:14px}
+.grid figure{aspect-ratio:auto!important;grid-column:auto!important;break-inside:avoid;margin:0 0 14px}
+.grid img{height:auto}
+/* site editor */
+.editfab{position:fixed;left:max(16px,env(safe-area-inset-left,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:70;background:var(--ink);color:#fff;border:1.5px solid var(--ink);border-radius:99px;padding:11px 20px;font-weight:700;font-size:.88rem;cursor:pointer;box-shadow:4px 4px 0 var(--pink)}
+.editfab:hover{transform:translate(-2px,-2px)}
+.adm{position:fixed;top:env(safe-area-inset-top,0px);right:0;bottom:0;width:min(600px,100%);background:#fff;z-index:90;border-left:1.5px solid var(--ink);display:flex;flex-direction:column;box-shadow:-20px 0 60px rgba(28,18,34,.25)}
+.adm-h{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.ast{font-size:.82rem;color:var(--mute)}.ast.bad{color:var(--pinkd);font-weight:700}
+.atabs{display:flex;gap:6px;overflow-x:auto;padding:10px 18px;border-bottom:1px solid var(--line);scrollbar-width:none;flex:none}
+.atab{flex:none;border:1.5px solid var(--ink);background:#fff;color:var(--ink);border-radius:99px;padding:6px 16px;font-weight:600;font-size:.84rem;cursor:pointer}
+.atab.on{background:var(--ink);color:#fff}
+.adm-b{flex:1;overflow:auto;padding:18px;min-height:0}
+.agrid{display:grid;gap:16px;align-content:start}
+.agrid h3{font-size:1.4rem}
+.acard{border:1.5px solid var(--line);border-radius:18px;padding:14px;display:grid;gap:10px;min-width:0}
+.asub{border-top:1px dashed var(--line);padding-top:10px;display:grid;gap:10px}
+.arow{display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap;min-width:0}
+.arow>.af{flex:1 1 130px;min-width:0}
+.arow.price>.af:nth-child(2),.arow.price>.af:nth-child(3){flex:0 1 96px}
+.agrow{flex:1 1 140px;min-width:0;display:grid;gap:2px}
+.tools2{flex:none;gap:6px}
+.af{display:grid;gap:4px;font-size:.76rem;font-weight:700;color:var(--ink)}
+.af input,.af textarea{padding:9px 12px;font-size:.92rem;border-radius:12px}
+.ack{display:flex;align-items:center;gap:8px;font-size:.88rem;font-weight:600}
+.ack input{width:18px;height:18px;padding:0;accent-color:var(--pink)}
+.abtn{border:1.5px solid var(--ink);background:#fff;color:var(--ink);border-radius:99px;padding:6px 14px;font:inherit;font-weight:600;font-size:.82rem;cursor:pointer}
+.abtn:hover{background:var(--blush)}
+.abtn.primary{background:var(--pink);border-color:var(--pink);color:#fff}
+.abtn.danger{border-color:#c0392b;color:#c0392b}
+.athumb{width:56px;height:56px;border-radius:12px;object-fit:cover;border:1px solid var(--line);flex:none;background:var(--lilac)}
+.anote{font-size:.82rem;color:var(--mute);margin:0}
+.ast2{font-size:.78rem;color:var(--mute)}
+main{overflow-x:clip}
+
+[hidden]{display:none!important}body{margin:0}img{max-width:100%}
+
+.lock{position:fixed;inset:0;z-index:99999;background:#fff8fa;display:grid;place-items:center;padding:16px}
+.lock form{background:#fff;border-radius:20px;padding:28px;box-shadow:0 20px 60px rgba(229,54,127,.18);width:min(380px,100%);display:grid;gap:12px}
+.lock h1{margin:0;font:700 24px 'Bricolage Grotesque',sans-serif}
+.lock input{font:inherit;padding:12px 14px;border:1.5px solid #e6d9e0;border-radius:12px}
+.lock button{font:700 15px 'DM Sans',sans-serif;background:#e5367f;color:#fff;border:0;border-radius:12px;padding:12px;cursor:pointer}
+.lock p{margin:0;color:#b3261e;font-size:14px;min-height:1em}
+</style></head><body>
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top"><span class="lg">Makeup by </span><b>Shakila</b></a>
+    <div class="tabs" role="tablist" aria-label="Category"><a class="tab on" href="#makeup" data-go="makeup" role="tab">Makeup</a><a class="tab" href="#salon" data-go="salon" role="tab">Salon</a></div>
+    <a class="btn sm hbook" href="#book">Book</a>
+  </div>
+</header>
+
+<main id="top">
+<div class="hero2">
+  <div class="wrap">
+    <div>
+      <span class="pill" data-bind="text.tag"></span>
+      <h1>Makeup <span class="hl">by Shakila</span></h1>
+      <p class="lead" data-bind="text.lead"></p>
+      <div class="cta"><a class="btn fill" href="#book">Book an appointment</a><a class="btn" href="#packages" data-go="makeup">Wedding packages</a></div>
+      <div class="mstats"><div><b data-bind="stats.followers"></b><small>Instagram family</small></div><div><b data-bind="stats.rating"></b><small>Google rating</small></div><div><b data-bind="stats.posts"></b><small>Posts of work</small></div></div>
+    </div>
+    <div class="bento">
+      <figure class="bt1"><img data-img="hero1" src="/img/b2.jpg" alt="Bridal makeup look by Shakila"></figure>
+      <figure class="bt2"><img data-img="hero2" src="/img/b1.jpg" alt="Bridal portrait in gold jewellery"></figure>
+      <figure class="bt3"><img data-img="hero3" src="/img/b5.jpg" alt="Soft curled bridal hairstyle"></figure>
+      <figure class="bt4"><img data-img="hero4" src="/img/mehendi.jpg" alt="Mehendi design"></figure>
+      <span class="sticker s1">Bridal · Goddess · HD</span>
+      <span class="sticker s2">Salon in Madurai ✿</span>
+    </div>
+  </div>
+</div>
+
+<div class="ticker" aria-hidden="true"><div>
+  <span>Bridal makeup</span><span>Goddess look</span><span>HD makeup</span><span>Hair styling</span><span>Facials</span><span>Mehendi</span><span>Hair colour</span><span>Keratin &amp; botox</span><span>Professional courses</span>
+  <span>Bridal makeup</span><span>Goddess look</span><span>HD makeup</span><span>Hair styling</span><span>Facials</span><span>Mehendi</span><span>Hair colour</span><span>Keratin &amp; botox</span><span>Professional courses</span>
+</div></div>
+
+<section class="doors" id="choose"><div class="wrap">
+  <div class="head"><h2>Two ways to <em>glow</em></h2><p>Choose the studio for makeup and hair artistry, or the salon for everyday beauty care with a full price list.</p></div>
+  <div class="door-grid">
+    <button type="button" class="door" data-go="makeup"><span class="arch"><img data-img="door1" src="/img/b2.jpg" alt=""></span><span class="dt">Makeup Studio</span><span class="dd">Bridal · Goddess · HD · Hair · Mehendi · Academy</span><span class="go">Enter the studio →</span></button>
+    <button type="button" class="door" data-go="salon"><span class="arch"><img data-img="door2" src="/img/salon.jpg" alt=""></span><span class="dt">Divine Beauty Salon</span><span class="dd">Threading · Waxing · Facials · Hair care · Colour</span><span class="go">See the price menu →</span></button>
+  </div>
+</div></section>
+
+<section class="about" id="about"><div class="wrap">
+  <div class="portrait"><img data-img="portrait" src="/img/shakila.jpg" alt="Shakila, makeup artist and founder"></div>
+  <div>
+    <div class="eyebrow">The artist</div>
+    <h2>The name behind <em>every look</em></h2>
+    <p data-bind="text.about1"></p>
+    <p data-bind="text.about2"></p>
+    <div class="stats">
+      <div><b data-bind="stats.followers"></b><small>Instagram family</small></div>
+      <div><b data-bind="stats.posts"></b><small>Posts of work</small></div>
+      <div><b data-bind="stats.rating"></b><small>Google rating</small></div>
+    </div>
+  </div>
+</div></section>
+
+<div class="panel" id="p-makeup">
+<div class="panel-title"><div class="wrap"><span class="eyebrow">Category one</span><b>Makeup Studio</b></div></div>
+<section class="studio" id="makeup"><div class="wrap">
+  <div class="head"><h2>The makeup <em>studio</em></h2><p>Three signature looks, each planned with a trial and finished to match your outfit and jewellery.</p></div>
+  <div class="looks">
+    <div class="look"><div class="ph"><img loading="lazy" data-img="look1" src="/img/b1.jpg" alt="Bridal makeup"></div><h3>Bridal makeup</h3><p>Muhurtham, reception and engagement looks with a complete plan for the day.</p><span class="price">See wedding packages</span></div>
+    <div class="look"><div class="ph"><img loading="lazy" data-img="look2" src="/img/b2.jpg" alt="Goddess makeup"></div><h3>Goddess makeup</h3><p>Luminous, sculpted glam for shoots, festive events and being the centre of the room.</p><span class="price">Price on consultation</span></div>
+    <div class="look"><div class="ph"><img loading="lazy" data-img="look3" src="/img/b5.jpg" alt="HD makeup and hair styling"></div><h3>HD makeup &amp; hair</h3><p>Camera-ready skin that holds under lights, with hair set to complete the look.</p><span class="price">Price on consultation</span></div>
+  </div>
+  <div class="addons">
+    <div>Mehendi<small>Hand-applied bridal designs</small></div>
+    <div>Saree draping<small>Ask during booking</small></div>
+    <div>Bridal trial<small>Book before your date</small></div>
+    <div>Group bookings<small>Family and bridesmaids</small></div>
+  </div>
+</div></section>
+<section class="packages" id="packages"><div class="wrap">
+  <div class="head"><h2>Wedding <em>packages</em></h2><p>From a clean HD look to a full transformation, plus sessions for the groom and bridesmaids.</p></div>
+  <div id="pkgs"></div>
+</div></section>
+<section id="work"><div class="wrap">
+  <div class="head"><h2>Portfolio of <em>brides</em></h2><p>A few recent looks. Follow the studio on Instagram for every reel and wedding.</p></div>
+  <div class="grid" id="gallery"></div>
+  <div class="bts" id="bts"></div>
+</div></section>
+<section class="academy" id="academy"><div class="wrap">
+  <div class="head"><h2>Learn from <em>Shakila</em></h2><p>Hands-on courses to build a career in makeup, hair and beauty. Ask about the next batch and dates.</p></div>
+  <div id="courses"></div>
+</div></section>
+</div>
+
+<div class="panel" id="p-salon" hidden>
+<div class="panel-title"><div class="wrap"><span class="eyebrow">Category two</span><b>Divine Beauty Salon</b></div></div>
+<section class="salon" id="salon"><div class="wrap">
+  <img data-img="salon" src="/img/salon.jpg" alt="Divine Beauty salon, Madurai">
+  <div>
+    <div class="eyebrow">Beauty parlour in Madurai, Tamil Nadu</div>
+    <h2>Divine Beauty <em>salon</em></h2>
+    <p data-bind="text.salon"></p>
+    <a class="btn js-maps" href="#" target="_blank" rel="noopener">View on Google Maps</a>
+  </div>
+</div></section>
+<section class="menu" id="prices"><div class="wrap">
+  <div class="head"><h2>The price <em>menu</em></h2><p>Every salon service with its price in rupees. Tap services to add them, and your estimate and WhatsApp message build themselves.</p></div>
+  <div class="tools">
+    <label class="search" for="q"><span aria-hidden="true">⌕</span><input id="q" type="search" placeholder="Search a service, e.g. facial, bob, wax" autocomplete="off"></label>
+    <span class="tip" id="tip">For ranges the final price depends on length and product.</span>
+  </div>
+  <nav class="catbar" id="catbar" aria-label="Price categories"></nav>
+  <div id="cats"></div>
+  <p class="empty" id="empty">No service matches that search. Try a shorter word.</p>
+</div></section>
+</div>
+
+<section class="book" id="book"><div class="wrap">
+  <div>
+    <div class="eyebrow">Appointments and course enquiries</div>
+    <h2>Book your <em>appointment</em></h2>
+    <p data-bind="text.bookIntro"></p>
+    <div class="wabig"><div><small>Book on WhatsApp</small><b data-bind="contact.waShow"></b></div><a class="btn fill sm js-wa" href="#" target="_blank" rel="noopener">Open chat</a></div>
+    <div class="links" id="links"></div>
+  </div>
+  <form id="f" novalidate>
+    <div class="seg" role="radiogroup" aria-label="Category">
+      <label class="segopt"><input type="radio" name="cat" value="makeup" checked><span>Makeup Studio</span></label>
+      <label class="segopt"><input type="radio" name="cat" value="salon"><span>Beauty Salon</span></label>
+    </div>
+    <label for="s">Service<select id="s"></select></label>
+    <div id="pick" class="pick" hidden></div>
+    <label for="d">Date<input id="d" type="date"></label>
+    <div><div class="lbl">Time</div><div class="slots" id="slots" role="radiogroup" aria-label="Time"></div><div class="hint" id="live"></div></div>
+    <label for="n">Your name<input id="n" autocomplete="name" placeholder="Priya"></label>
+    <label for="ph">Phone<input id="ph" type="tel" autocomplete="tel" placeholder="Your mobile number"></label>
+    <label for="m">Anything else<textarea id="m" placeholder="Venue, outfit colour, number of people..."></textarea></label>
+    <div class="err" id="err" role="alert"></div>
+    <a class="btn fill" id="wa" href="#" target="_blank" rel="noopener">Send request on WhatsApp</a>
+    <button class="btn" type="button" id="copy">Copy message</button>
+    <span class="hint">Nothing is sent from this page until you tap the WhatsApp button.</span>
+  </form>
+</div>
+<div class="wrap desk" id="desk" hidden>
+  <div class="deskbox">
+    <div class="eyebrow">Appointment desk · visible only to Shakila</div>
+    <h3>Confirmed appointments</h3>
+    <p class="hint">Add an appointment after confirming on WhatsApp, or block a time. It turns grey for visitors who can see live availability.</p>
+    <form id="df" class="dform" novalidate>
+      <input id="dn" placeholder="Client name or 'Blocked'" aria-label="Client name">
+      <input id="dp" placeholder="Phone" aria-label="Phone">
+      <select id="dc" aria-label="Category"><option value="makeup">Makeup Studio</option><option value="salon">Beauty Salon</option></select>
+      <input id="dv" placeholder="Service" aria-label="Service">
+      <input id="dd" type="date" aria-label="Date">
+      <select id="dt" aria-label="Time"></select>
+      <button class="btn fill sm" type="submit">Add</button>
+    </form>
+    <div class="err" id="derr" role="alert"></div>
+    <div id="dlist" class="dlist"></div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap" id="footer"></div></footer>
+
+<a class="wafab js-wa" data-text="Hi Shakila, I would like to make an enquiry." href="#" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M4 3h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H9l-4.500 4v-4H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Zm4 5v2h8V8H8Zm0 3.500v2h5v-2H8Z"/></svg><span>WhatsApp<small data-bind="contact.waShow"></small></span></a>
+<div class="bill" id="bill"><div class="in">
+  <div class="tot"><span id="cnt">0 services</span><b id="sum">₹0</b></div>
+  <div class="act"><button class="btn sm" id="clr" type="button">Clear</button><a class="btn fill sm" id="bwa" href="#book">Choose a time &amp; book</a></div>
+</div></div>
+
+<script type="application/json" id="site-data">{"v": 1, "text": {"tag": "Madurai · Makeup artist · Divine Beauty", "lead": "Bridal, goddess and HD makeup, hair styling and a full beauty salon. Every look is made around you, so you walk into your day feeling like yourself, only glowing.", "about1": "Shakila is the face and the hands of this studio. She is a makeup artist, hair stylist and trainer, known for bridal and goddess looks that photograph beautifully and last through the longest ceremonies.", "about2": "The same care now runs through the Divine Beauty salon and a training academy, so clients and students get the standard she sets for herself.", "salon": "Shakila's salon in Madurai is rated 4.8 on Google. Threading, waxing, facials, hand and foot care, haircuts, colour and smoothing treatments, all in one place. Tap any service in the menu below to build your own bill.", "bookIntro": "Pick the category, a date and a time. Your request opens in WhatsApp, ready to send to Shakila, who confirms the slot."}, "stats": {"followers": "8.2K+", "posts": "149", "rating": "4.8★"}, "contact": {"wa": "917200420046", "waShow": "72004 20046", "calls": ["7200141686", "9043999043"], "insta": "makeupby_shakila_", "youtube": "https://www.youtube.com/@makeupby_shakila_", "maps": "https://www.google.com/maps/search/?api=1&query=Divine+Beauty+Madurai+Tamil+Nadu", "address": "Divine Beauty, Madurai, Tamil Nadu", "hours": ""}, "images": {"hero1": "/img/b2.jpg", "hero2": "/img/b1.jpg", "hero3": "/img/b5.jpg", "hero4": "/img/mehendi.jpg", "portrait": "/img/shakila.jpg", "salon": "/img/salon.jpg", "door1": "/img/b2.jpg", "door2": "/img/salon.jpg", "look1": "/img/b1.jpg", "look2": "/img/b2.jpg", "look3": "/img/b5.jpg"}, "gallery": [{"src": "/img/b1.jpg", "cap": "Golden hour bride"}, {"src": "/img/b2.jpg", "cap": "Statement jewels"}, {"src": "/img/b3.jpg", "cap": "With the bride"}, {"src": "/img/b4.jpg", "cap": "The garland moment"}, {"src": "/img/b5.jpg", "cap": "Soft hair styling"}, {"src": "/img/b6.jpg", "cap": "Wedding day"}], "bts": [{"src": "/img/mehendi.jpg", "cap": "Mehendi"}, {"src": "/img/plating.jpg", "cap": "Pre-plating"}, {"src": "/img/shoot.jpg", "cap": "Shoot mode"}, {"src": "/img/product.jpg", "cap": "Products"}], "slots": {"makeup": ["0500", "0600", "0700", "0800", "1000", "1400", "1700"], "salon": ["1000", "1100", "1200", "1300", "1400", "1500", "1600", "1700", "1800", "1900"]}, "menu": [{"id": "threading", "n": "Face", "e": "threading", "s": "Fine, clean brows and a smooth face.", "i": [["Threading", 70], ["Forehead", 30], ["Upper lips", 30], ["Chin", 20], ["Cheeks", 100], ["Full face threading", 250]]}, {"id": "razor", "n": "Face", "e": "razor", "s": "Quick and gentle face razor.", "i": [["Upper lips razor", 50], ["Forehead razor", 50], ["Chin razor", 50], ["Cheeks razor", 100], ["Full face razor", 350]]}, {"id": "facewax", "n": "Face", "e": "waxing", "s": "", "i": [["Eyebrow wax", 100], ["Upper lips wax", 50], ["Full face wax", 300]]}, {"id": "bodywax", "n": "Body", "e": "waxing", "s": "", "i": [["Half arm wax", 500], ["Full arm wax", 1000], ["Half leg wax", 600], ["Full leg wax", 1200], ["Under arm wax", 500], ["Back body wax", 700], ["Full body wax", 3500]]}, {"id": "skin", "n": "Skin", "e": "care", "s": "Cleanup, de-tan and bleach.", "i": [["Cleanup", 400], ["De-tan", 400], ["De-tan with neck", 600], ["Bleach", 450]]}, {"id": "facial", "n": "Signature", "e": "facials", "s": "From a simple fruit facial to hydra and collagen boosting.", "i": [["Fruit facial", 550], ["Gold facial", 1000], ["Wine facial", 1000], ["Diamond facial", 1100], ["Brightening facial", 1500], ["Herbal facial", 1500], ["Korean glass facial", 1900], ["O3 bridal facial", 2000], ["Collagen boosting", 2000], ["Hydra facial", 2500]]}, {"id": "pedi", "n": "Pedicure", "e": "feet", "s": "Kit variation available.", "i": [["Leg cleanup", 500], ["Classic pedicure", 800], ["Crystal pedicure", 1500]]}, {"id": "mani", "n": "Manicure", "e": "hands", "s": "Kit variation available.", "i": [["Arm cleanup", 500], ["Classic manicure", 700], ["Crystal manicure", 1400]]}, {"id": "wash", "n": "Hair", "e": "wash and styling", "s": "", "i": [["Hair wash", 300], ["Straight blow dry", 250], ["Blow dry setting", 500]]}, {"id": "care", "n": "Hair", "e": "care", "s": "", "i": [["Oil massage", 500], ["Hair spa", 800]]}, {"id": "cuts", "n": "Hair", "e": "cuts", "s": "", "i": [["One length (basic cut)", 150], ["Straight cut", 150], ["U cut", 250], ["V cut", 250], ["Bob cut", 800], ["Layer cut", 800], ["Wolf cut", 900], ["Butterfly cut", 1000], ["Feather cut", 1000], ["Round layers", 1000], ["Mid length", 1200], ["Long layers", 1200], ["Multilayer", 1200], ["Graduation bob", 1200]]}, {"id": "bangs", "n": "Bangs", "e": "& fringes", "s": "", "i": [["Basic bangs", 70], ["Side swept", 100], ["Curtain bangs", 150], ["Wispy bangs", 150], ["Korean bangs", 150], ["Centre framing", 150]]}, {"id": "treat", "n": "Hair", "e": "treatments", "s": "Range depends on hair length and volume. Final price after a quick check.", "i": [["Split ends", 1000, 1500], ["Anti-dandruff treatment", 1500], ["Lice treatment", 3000, 5000], ["Botox treatment", 3000, 7000], ["Straightening", 3000, 6500], ["Smoothing", 3500, 6000], ["Nano plastia", 3000, 8000]]}, {"id": "colour", "n": "Hair", "e": "colouring", "s": "Tube colour and creative techniques.", "i": [["Grey root touch-up (tube)", 900], ["Global grey coverage (tube)", 1500], ["Global fashion shade (tube)", 1500, 2500], ["Pre-streaks / highlights", 180], ["Prelightening", 500, 1500], ["Balayage", 3000, 6000], ["Ombre", 3000, 6000]]}], "packages": [{"name": "Timeless", "price": 7000, "brands": ["Krylon", "PAC", "Forever 52"], "items": ["HD makeup", "One hairstyle", "One saree draping, pre-pleated"], "feat": false}, {"name": "Classic", "price": 15000, "brands": ["Nars", "Huda", "MAC"], "items": ["Ultra HD makeup", "One hairstyle of your choice", "One saree pre-pleating and drape", "Lenses", "False lashes", "Hair extension", "One simple jewellery", "Artificial flowers or simple hair accessories"], "feat": false}, {"name": "Elite", "price": 20000, "brands": ["Estée Lauder", "Charlotte Tilbury", "Nars", "MAC", "Vahmaya"], "items": ["Soft glam or signature makeup", "One hairstyle of your choice", "2 saree pre-pleating with drape", "Colour contact lenses", "Hair extension", "False lashes", "Nails", "One jewellery of premium quality", "One set of original flowers (gypsum, orchid or Nandhiyavattam veni)", "Basic mehendi design with mandala on the leg"], "feat": false}, {"name": "Majestic", "price": 35000, "brands": ["Huda", "Charlotte Tilbury", "Nars", "MAC", "Estée Lauder", "Too Faced"], "items": ["Waterproof makeup", "Glass skin makeup", "Transformation makeup", "One hairstyle of your choice", "3 saree pre-pleating and draping", "Colour contact lenses", "False lashes", "Hair extension", "Artificial nails", "Mehendi with a customised design", "One jewellery with a royal finish", "One set of original flowers of your choice"], "feat": true}], "sessions": [{"title": "Groom makeover", "list": [{"title": "Groom, simple session", "price": 3000, "items": ["Simple makeup", "Hairstyle"]}, {"title": "Groom, HD session", "price": 6000, "items": ["HD makeup for heavily pigmented skin", "One hairstyle"]}]}, {"title": "Bridesmaid sessions", "list": [{"title": "Bridesmaid, one session", "price": 6000, "items": ["Face makeup with Krylon or PAC", "One hairstyle of your choice", "One saree drape, pre-pleated", "Hair extension"]}, {"title": "Bridesmaid, premium session", "price": 12000, "items": ["Face makeup with Charlotte Tilbury, Nars or Estée Lauder", "One hairstyle of your choice", "One saree pre-pleating with drape", "Simple temple jewellery", "One simple veni or orchid lock flower (original)", "Lashes", "Lenses", "Hair extension"]}]}], "terms": [{"t": "Customisation", "d": "Mehendi, jewellery and flower customisation beyond what is listed in a package is chargeable."}, {"t": "Saree draping", "d": "One saree is draped on the wedding day. Extra draping is ₹600 per saree. A different draping style is ₹1,000 per saree."}, {"t": "Artist timing", "d": "The makeup artist leaves once makeup and draping of one saree are done. Extra time is a waiting charge of ₹500 per hour."}, {"t": "Touch-up", "d": "Touch-up service is ₹3,000."}, {"t": "Trial makeup", "d": "Trial is done at a minimum of ₹3,000, and only 50% of that is charged once you confirm."}, {"t": "Travel", "d": "Travel allowance is not included in any package."}, {"t": "Payment", "d": "An advance is taken to confirm every booking. Full payment is due two days before the event."}], "noref": "No refund · No cancellation · No adjustment", "courses": [{"title": "Makeup courses", "list": [{"title": "Basic makeup and hairstyling", "fee": 18000, "dur": "4 days", "open": true, "items": ["Product knowledge", "Theory classes", "2 demo looks: Muhurtham and reception", "2 hairstyles: Muhurtham and reception curls"]}, {"title": "Mid advance makeup", "fee": 30000, "dur": "1 week", "open": true, "items": ["Product knowledge", "Theory classes", "4 demo looks: Muhurtham, reception, Christian, Muslim", "4 hairstyles: Muhurtham jadai, reception curls, messy bun, messy braid", "Saree pre-pleating", "Mehendi class"]}, {"title": "Advance makeup", "fee": 50000, "dur": "12 days", "open": true, "items": ["Product knowledge", "Theory classes with deep colour theory", "8 trendy hairstyles with the timeless Muhurtham jadai", "Transformation look", "Signature look", "No-makeup look", "Waterproof makeup", "HD look", "Ultra HD look", "Glass skin makeup"]}]}, {"title": "Beautician courses", "list": [{"title": "Basic beautician course", "fee": 30000, "dur": "3 hours a day, 1 to 2 months", "open": false, "items": ["Eyebrow threading", "Fruit facial", "Diamond facial", "Pedicure", "Manicure", "Honey waxing", "Hair wash", "Straight cut, U cut, V cut", "Long layers, short layers", "Straight blow dry", "Oil massage", "Hair spa", "Hair colouring root touch-up", "Highlights", "Anti-dandruff treatment"]}, {"title": "Advance beautician course", "fee": 60000, "dur": "2 to 3 months", "open": false, "items": ["Eyebrow threading and full face threading", "Fruit, diamond and hydra facials", "D-tan", "Basic and crystal pedicure, manicure", "Honey, chocolate, face and eyebrow waxing", "Hair wash, professional and straight blow dry", "Straight, U, V, butterfly, mid length, multilayer, round layer, wolf, bob, graduation bob and baby cuts", "Long and short layers", "Curtain, side swept, wispy and Korean bangs", "Oil massage and hair spa", "Root touch-up, global fashion colour, highlights, balayage, ombré", "Anti-dandruff and lice and nits treatment", "Botox, keratin, nanoplastia, smoothing, straightening"]}, {"title": "Hairdressing course", "fee": 18000, "dur": "", "open": false, "items": ["Hair wash", "Straight, U and V cuts", "Layer cuts: long, short, round, butterfly, mid length, multilayer, wolf, bob, graduation bob", "Baby cut", "Professional blow dry", "Bangs: curtain, wispy, Korean, side swept"]}]}], "comp": ["Groom makeup", "Mehendi with portraits", "Mehendi cone making", "Flower making", "Digital marketing handling", "Lighting and photography"], "courseTerms": "50% of the fee is taken as advance. The full payment is due on the date of joining."}</script>
+<script src="/site.js"></script>
+
+</body></html>

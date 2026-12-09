@@ -1,0 +1,476 @@
+(function(){
+var PREFIX='<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>\n';
+var SUFFIX='</body></html>';
+var FONT='https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=DM+Sans:wght@400;500;700&display=swap';
+var CLOSE_S='<'+'/script>';
+var S=JSON.parse(document.getElementById('site-data').textContent);
+
+var $=function(id){return document.getElementById(id)};
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function fmt(n){return '₹'+Number(n||0).toLocaleString('en-IN')}
+function pr(a,b){return b&&b!==a?fmt(a)+' – '+fmt(b):fmt(a)}
+function get(p){return p.split('.').reduce(function(o,k){return o&&o[k]},S)}
+function titleEm(t){var w=String(t||'').trim().split(/\s+/),l=w.pop()||'';return esc(w.join(' '))+(w.length?' ':'')+'<em>'+esc(l)+'</em>'}
+function lines(t){return String(t||'').split('\n').map(function(x){return x.trim()}).filter(Boolean)}
+function tl(t){var h=+t.slice(0,2),m=t.slice(2);return ((h+11)%12+1)+':'+m+(h<12?' AM':' PM')}
+function uid(){return 'x'+Date.now().toString(36)+Math.floor(Math.random()*1e4).toString(36)}
+
+/* ---------- static bindings ---------- */
+function bindStatic(){
+  document.querySelectorAll('[data-bind]').forEach(function(e){e.textContent=get(e.dataset.bind)||''});
+  document.querySelectorAll('[data-img]').forEach(function(e){var v=S.images[e.dataset.img];if(v)e.setAttribute('src',v)});
+  document.querySelectorAll('.js-wa').forEach(function(a){a.href='https://wa.me/'+S.contact.wa+(a.dataset.text?'?text='+encodeURIComponent(a.dataset.text):'')});
+  document.querySelectorAll('.js-maps').forEach(function(a){a.href=S.contact.maps});
+}
+function telHref(n){n=String(n).replace(/[^\d+]/g,'');return 'tel:'+(n[0]==='+'?n:(n.length===10?'+91'+n:'+'+n))}
+function renderLinks(){
+  var c=S.contact,h='<a class="js-wa" href="#" target="_blank" rel="noopener"><span>WhatsApp</span><span>'+esc(c.waShow)+'</span></a>';
+  (c.calls||[]).forEach(function(n){h+='<a href="'+esc(telHref(n))+'"><span>Call</span><span>'+esc(n)+'</span></a>'});
+  if(c.insta)h+='<a href="https://www.instagram.com/'+encodeURIComponent(c.insta)+'/" target="_blank" rel="noopener"><span>Instagram</span><span>@'+esc(c.insta)+'</span></a>';
+  if(/^https:\/\//.test(c.youtube||''))h+='<a href="'+esc(c.youtube)+'" target="_blank" rel="noopener"><span>YouTube</span><span>Tutorials</span></a>';
+  if(c.address)h+='<div><span>Salon</span><span>'+esc(c.address)+'</span></div>';
+  if(c.hours)h+='<div><span>Hours</span><span>'+esc(c.hours)+'</span></div>';
+  $('links').innerHTML=h;
+  var f='<span class="logo">Makeup by Shakila</span>Goddess · Bridal · HD makeup · Hair styling · Divine Beauty salon, Madurai<br>WhatsApp '+esc(c.waShow)+(c.calls&&c.calls.length?' · Call '+c.calls.map(esc).join(' · '):'')+(c.insta?' · @'+esc(c.insta):'')+(c.hours?'<br>'+esc(c.hours):'');
+  $('footer').innerHTML=f;
+  bindStatic();
+}
+
+/* ---------- gallery ---------- */
+function renderGallery(){
+  $('gallery').innerHTML=S.gallery.map(function(g){return '<figure><img loading="lazy" src="'+esc(g.src)+'" alt="'+esc(g.cap)+'">'+(g.cap?'<figcaption>'+esc(g.cap)+'</figcaption>':'')+'</figure>'}).join('');
+  $('bts').innerHTML=S.bts.map(function(g){return '<a href="#work"><img loading="lazy" src="'+esc(g.src)+'" alt="'+esc(g.cap)+'"><span>'+esc(g.cap)+'</span></a>'}).join('');
+}
+
+/* ---------- packages ---------- */
+function renderPackages(){
+  var h='<div class="pk-grid">';
+  S.packages.forEach(function(p){
+    h+='<article class="pk'+(p.feat?' feat':'')+'"><div class="pk-top"><span class="eyebrow">Package</span>'+(p.feat?'<span class="pk-tag">Top tier</span>':'')+'</div><div class="pk-name">'+esc(p.name)+'</div><div class="pk-price">'+fmt(p.price)+'</div>'+(p.brands&&p.brands.length?'<div class="pk-br">'+p.brands.map(function(b){return '<span>'+esc(b)+'</span>'}).join('')+'</div>':'')+'<ul>'+p.items.map(function(i){return '<li>'+esc(i)+'</li>'}).join('')+'</ul><button class="btn'+(p.feat?' fill':'')+' sm" type="button" data-book="makeup|'+esc(p.name)+' package · '+fmt(p.price)+'">Book this package</button></article>';
+  });
+  h+='</div>';
+  S.sessions.forEach(function(g){
+    h+='<div class="sub-head"><h3>'+titleEm(g.title)+'</h3></div><div class="mini-grid">'+g.list.map(function(m){return '<article class="mini"><div class="mini-h"><h4>'+esc(m.title)+'</h4><b>'+fmt(m.price)+'</b></div><ul>'+m.items.map(function(i){return '<li>'+esc(i)+'</li>'}).join('')+'</ul><button class="btn sm" type="button" data-book="makeup|'+esc(g.title)+'">Book</button></article>'}).join('')+'</div>';
+  });
+  h+='<div class="terms"><div class="eyebrow">Before you book</div><div class="tgrid">'+S.terms.map(function(t){return '<div><b>'+esc(t.t)+'</b><span>'+esc(t.d)+'</span></div>'}).join('')+'</div>'+(S.noref?'<p class="noref">'+esc(S.noref)+'</p>':'')+'</div>';
+  $('pkgs').innerHTML=h;
+}
+
+/* ---------- courses ---------- */
+function renderCourses(){
+  var h='';
+  S.courses.forEach(function(g,gi){
+    h+='<div class="sub-head'+(gi===0?' first':'')+'"><h3>'+titleEm(g.title)+'</h3></div><div class="cc-grid">'+g.list.map(function(c){
+      return '<article class="cc"><div class="ct"><h4>'+esc(c.title)+'</h4><b>'+fmt(c.fee)+'</b></div>'+(c.dur?'<div class="cd">'+esc(c.dur)+'</div>':'')+'<details'+(c.open?' open':'')+'><summary>What you learn</summary><ul>'+c.items.map(function(i){return '<li>'+esc(i)+'</li>'}).join('')+'</ul></details><button class="btn sm" type="button" data-book="makeup|Course: '+esc(c.title)+'">Enquire</button></article>';
+    }).join('')+'</div>';
+    if(gi===0&&S.comp&&S.comp.length)h+='<div class="comp"><div class="eyebrow">Complimentary classes</div><div class="chips2">'+S.comp.map(function(x){return '<span>'+esc(x)+'</span>'}).join('')+'</div></div>';
+  });
+  h+='<div class="terms"><div class="eyebrow">For every course</div><p>'+esc(S.courseTerms)+'</p>'+(S.noref?'<p class="noref">'+esc(S.noref)+'</p>':'')+'</div>';
+  $('courses').innerHTML=h;
+}
+
+/* ---------- salon price menu ---------- */
+var sel={},items={};
+var cats=$('cats'),bar=$('catbar'),io=null;
+function renderMenu(){
+  var h='',b='';items={};sel={};
+  S.menu.forEach(function(c){
+    var vals=c.i.map(function(x){return +x[1]||0}),from=vals.length?Math.min.apply(null,vals):0;
+    b+='<a href="#c-'+esc(c.id)+'" data-id="'+esc(c.id)+'">'+esc(c.n)+' '+esc(c.e)+'</a>';
+    h+='<div class="cat" id="c-'+esc(c.id)+'"><header><h3>'+esc(c.n)+' <em>'+esc(c.e)+'</em></h3><span class="from">From '+fmt(from)+'</span></header>'+(c.s?'<p class="sub">'+esc(c.s)+'</p>':'')+'<div class="rows">';
+    c.i.forEach(function(x,k){
+      var key=c.id+'-'+k;items[key]={n:x[0],a:+x[1]||0,b:+x[2]||+x[1]||0};
+      h+='<button type="button" class="row" aria-pressed="false" data-k="'+esc(key)+'" data-t="'+esc((x[0]+' '+c.n+' '+c.e).toLowerCase())+'"><span class="tick">✓</span><span class="nm">'+esc(x[0])+'</span><span class="pr">'+pr(+x[1]||0,+x[2]||0)+'</span></button>';
+    });
+    h+='</div></div>';
+  });
+  cats.innerHTML=h;bar.innerHTML=b;$('q').value='';$('empty').classList.remove('show');
+  upd();
+  if(io)io.disconnect();
+  if('IntersectionObserver' in window){
+    io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){
+      bar.querySelectorAll('a').forEach(function(a){a.classList.toggle('on',a.dataset.id===en.target.id.slice(2))});
+      var on=bar.querySelector('a.on');if(on&&bar.scrollWidth>bar.clientWidth){bar.scrollTo({left:on.offsetLeft-24,behavior:'smooth'})}
+    }})},{rootMargin:'-30% 0px -60% 0px'});
+    cats.querySelectorAll('.cat').forEach(function(c){io.observe(c)});
+  }
+}
+var bill=$('bill'),cnt=$('cnt'),sum=$('sum');
+function upd(){
+  var keys=Object.keys(sel),lo=0,hi=0;
+  keys.forEach(function(k){var it=items[k];lo+=it.a;hi+=it.b});
+  bill.classList.toggle('show',keys.length>0);document.body.classList.toggle('hasbill',keys.length>0);
+  cnt.textContent=keys.length+(keys.length===1?' service':' services');
+  sum.textContent=lo===hi?fmt(lo):fmt(lo)+' – '+fmt(hi);
+  if(typeof refreshPick==='function')refreshPick();
+}
+cats.addEventListener('click',function(e){
+  var r=e.target.closest('.row');if(!r)return;
+  var k=r.dataset.k,on=r.getAttribute('aria-pressed')!=='true';
+  r.setAttribute('aria-pressed',on);if(on)sel[k]=1;else delete sel[k];upd();
+});
+$('clr').addEventListener('click',function(){sel={};cats.querySelectorAll('.row').forEach(function(r){r.setAttribute('aria-pressed','false')});upd()});
+$('q').addEventListener('input',function(){
+  var v=this.value.trim().toLowerCase(),any=false;
+  cats.querySelectorAll('.cat').forEach(function(c){
+    var vis=0;c.querySelectorAll('.row').forEach(function(r){var m=!v||r.dataset.t.indexOf(v)>-1;r.hidden=!m;if(m)vis++});
+    c.hidden=!vis;if(vis)any=true;
+    var a=bar.querySelector('[data-id="'+c.id.slice(2)+'"]');if(a)a.style.display=vis?'':'none';
+  });
+  $('empty').classList.toggle('show',!any);
+});
+
+/* ---------- category panels + routing ---------- */
+var tabs=document.querySelectorAll('.tab');
+function show(name){
+  ['makeup','salon'].forEach(function(n){$('p-'+n).hidden=(n!==name)});
+  tabs.forEach(function(t){t.classList.toggle('on',t.dataset.go===name);t.setAttribute('aria-selected',t.dataset.go===name)});
+}
+function route(first){
+  var h=decodeURIComponent(location.hash.slice(1)),el=h&&document.getElementById(h);
+  if(!el){if(first)show('makeup');return}
+  var p=el.closest('.panel');if(p)show(p.id.slice(2));
+  setTimeout(function(){el.scrollIntoView({behavior:'smooth',block:'start'})},30);
+}
+window.addEventListener('hashchange',function(){route(false)});
+document.addEventListener('click',function(e){
+  var g=e.target.closest('[data-go]');if(!g)return;
+  var n=g.dataset.go;e.preventDefault();show(n);
+  if(location.hash!=='#'+n){location.hash=n}else{route(false)}
+});
+
+/* ---------- appointment form ---------- */
+var SL=S.slots;
+var f=$('f'),svSel=$('s'),dEl=$('d'),slotsEl=$('slots'),pick=$('pick'),errEl=$('err'),waBtn=$('wa'),cp=$('copy'),liveEl=$('live');
+var taken={},chosenT='';
+function svcList(){
+  var mk=['Bridal makeup (not sure which package)'];
+  S.packages.forEach(function(p){mk.push(p.name+' package · '+fmt(p.price))});
+  S.sessions.forEach(function(g){mk.push(g.title)});
+  mk.push('Trial makeup','Goddess / HD makeup','Hair styling','Mehendi','Course enquiry');
+  return {makeup:mk,salon:['Salon services (from the price menu)','Threading / waxing','Facial / skin care','Hair cut / styling','Hair colour / treatment','Pedicure / manicure']};
+}
+function curCat(){return f.querySelector('input[name=cat]:checked').value}
+function skey(c,d,t){return c+'_'+d+'_'+t}
+var td=new Date();dEl.min=td.getFullYear()+'-'+('0'+(td.getMonth()+1)).slice(-2)+'-'+('0'+td.getDate()).slice(-2);
+function renderServices(){
+  var c=curCat(),keep=svSel.value;svSel.innerHTML='';
+  svcList()[c].forEach(function(v){var o=document.createElement('option');o.textContent=v;svSel.appendChild(o)});
+  [].forEach.call(svSel.options,function(o){if(o.textContent===keep)svSel.value=keep});
+  refreshPick();
+}
+function refreshPick(){
+  var ls=Object.keys(sel).map(function(k){var it=items[k];return it.n+' ('+pr(it.a,it.b)+')'});
+  if(curCat()==='salon'&&ls.length){pick.hidden=false;pick.textContent='From your price menu: '+ls.join(', ')}
+  else{pick.hidden=true;pick.textContent=''}
+  sync();
+}
+function renderSlots(){
+  var c=curCat(),d=dEl.value;slotsEl.innerHTML='';
+  (SL[c]||[]).forEach(function(t){
+    var lab=document.createElement('label'),inp=document.createElement('input'),sp=document.createElement('span');
+    inp.type='radio';inp.name='t';inp.value=t;
+    var busy=!!(d&&taken[skey(c,d,t)]);
+    inp.disabled=busy;sp.textContent=tl(t)+(busy?' · booked':'');
+    if(busy&&chosenT===t)chosenT='';
+    inp.checked=(chosenT===t&&!busy);
+    lab.className='slot'+(busy?' off':'');lab.appendChild(inp);lab.appendChild(sp);slotsEl.appendChild(lab);
+  });
+}
+function build(){
+  var c=curCat(),n=$('n').value.trim(),ph=$('ph').value.trim(),d=dEl.value,m=$('m').value.trim(),svc=svSel.value;
+  var ls=Object.keys(sel).map(function(k){var it=items[k];return '- '+it.n+' ('+pr(it.a,it.b)+')'});
+  var msg='Hi Shakila, I would like to book an appointment.\nCategory: '+(c==='makeup'?'Makeup Studio':'Divine Beauty Salon, Madurai')+'\nService: '+svc;
+  if(c==='salon'&&ls.length)msg+='\nSelected services:\n'+ls.join('\n')+'\nEstimate: '+sum.textContent;
+  msg+='\nDate: '+(d||'-')+'\nTime: '+(chosenT?tl(chosenT):'-')+'\nName: '+(n||'-')+'\nPhone: '+(ph||'-');
+  if(m)msg+='\nNotes: '+m;
+  msg+='\nPlease confirm the slot.';
+  var err='';
+  if(!n)err='Please add your name.';else if(!d)err='Please choose a date.';else if(!chosenT)err='Please choose a time.';
+  return {msg:msg,err:err};
+}
+function sync(){waBtn.href='https://wa.me/'+S.contact.wa+'?text='+encodeURIComponent(build().msg)}
+f.addEventListener('change',function(e){
+  if(e.target.name==='cat'){chosenT='';renderServices();renderSlots()}
+  else if(e.target.name==='t'){chosenT=e.target.value}
+  else if(e.target===dEl){renderSlots()}
+  errEl.textContent='';sync();
+});
+f.addEventListener('input',function(){sync()});
+waBtn.addEventListener('click',function(e){var b=build();if(b.err){e.preventDefault();errEl.textContent=b.err}else{sync()}});
+cp.addEventListener('click',function(){
+  var b=build();if(b.err){errEl.textContent=b.err;return}
+  var done=function(){cp.textContent='Copied';setTimeout(function(){cp.textContent='Copy message'},1800)};
+  var fb=function(){var t=document.createElement('textarea');t.value=b.msg;document.body.appendChild(t);t.select();try{document.execCommand('copy');done()}catch(x){}t.remove()};
+  try{navigator.clipboard.writeText(b.msg).then(done,fb)}catch(x){fb()}
+});
+$('bwa').addEventListener('click',function(){
+  f.querySelector('input[value=salon]').checked=true;chosenT='';renderServices();renderSlots();
+});
+document.addEventListener('click',function(e){
+  var b=e.target.closest('[data-book]');if(!b)return;
+  var v=b.dataset.book.split('|'),c=v[0],svc=v[1];
+  f.querySelector('input[value='+c+']').checked=true;chosenT='';renderServices();renderSlots();
+  var has=false;[].forEach.call(svSel.options,function(o){if(o.textContent===svc){svSel.value=svc;has=true}});
+  if(!has){var o=document.createElement('option');o.textContent=svc;svSel.appendChild(o);svSel.value=svc}
+  sync();$('book').scrollIntoView({behavior:'smooth',block:'start'});
+});
+
+/* ---------- render everything ---------- */
+function renderAll(){
+  bindStatic();renderLinks();renderGallery();renderPackages();renderCourses();renderMenu();renderServices();renderSlots();
+}
+renderAll();route(true);
+
+/* ---------- live availability + appointment desk (shared database) ---------- */
+var cl=window.claude;
+function startDesk(db){
+  var desk=$('desk');desk.hidden=false;
+  var dc=$('dc'),dt=$('dt'),dd=$('dd'),dn=$('dn'),dp=$('dp'),dv=$('dv'),de=$('derr'),list=$('dlist');
+  function fill(){dt.innerHTML='';(SL[dc.value]||[]).forEach(function(t){var o=document.createElement('option');o.value=t;o.textContent=tl(t);dt.appendChild(o)})}
+  dc.addEventListener('change',fill);fill();
+  $('df').addEventListener('submit',function(e){
+    e.preventDefault();de.textContent='';
+    var n=dn.value.trim(),d=dd.value;
+    if(!n||!d){de.textContent='Add a name and a date.';return}
+    var k=skey(dc.value,d,dt.value),rec={name:n,phone:dp.value.trim(),cat:dc.value,service:dv.value.trim(),date:d,time:dt.value};
+    db.doc('slots/'+k).set({cat:dc.value,date:d,time:dt.value}).then(function(){return db.doc('bookings/'+k).set(rec)}).then(function(){dn.value='';dp.value='';dv.value=''}).catch(function(x){de.textContent='Could not save. '+(x&&x.message||'')});
+  });
+  db.collection('bookings').orderBy('date').onSnapshot(function(sn){
+    list.textContent='';
+    if(sn.empty){var p=document.createElement('p');p.className='hint';p.textContent='No appointments yet.';list.appendChild(p);return}
+    sn.docs.forEach(function(doc){
+      var r=doc.data(),row=document.createElement('div'),tx=document.createElement('span'),bt=document.createElement('button');
+      row.className='drow';
+      tx.textContent=r.date+' · '+tl(r.time)+' · '+(r.cat==='makeup'?'Makeup':'Salon')+' · '+r.name+(r.phone?' · '+r.phone:'')+(r.service?' · '+r.service:'');
+      bt.type='button';bt.className='btn sm';bt.textContent='Remove';
+      bt.addEventListener('click',function(){db.doc('slots/'+doc.id).delete().then(function(){return db.doc('bookings/'+doc.id).delete()}).catch(function(){})});
+      row.appendChild(tx);row.appendChild(bt);list.appendChild(row);
+    });
+  },function(){});
+}
+window.__ready=fetch('/api/content',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){
+  if(j&&j.text&&j.images){Object.keys(j).forEach(function(k){S[k]=j[k]});renderAll()}
+}).catch(function(){});
+window.__adminStart=function(token){
+  return window.__ready.then(function(){
+    function call(path,body,type){return fetch(path,{method:'POST',headers:{'authorization':'Bearer '+token,'content-type':type},body:body})}
+    var art={publish:function(){return call('/api/save',JSON.stringify(S),'application/json').then(function(r){if(r.status===401)throw {code:'not_writer'};if(r.status===413)throw {code:'too_large'};if(!r.ok)throw {code:'x'}})}};
+    var assets={upload:function(blob){return call('/api/upload',blob,'image/jpeg').then(function(r){if(!r.ok)throw new Error('Upload failed ('+r.status+')');return r.json()})}};
+    initEditor(art,assets);
+    var f=document.querySelector('.editfab');if(f)f.click();
+  });
+};
+
+/* =====================================================================
+   SITE EDITOR (admin). Edits change S, then "Save and publish" rebuilds
+   the whole page document from S and publishes it.
+   ===================================================================== */
+function initEditor(art,assets){
+  var dirty=false,tab='photos',drawer=null,statusEl,bodyEl,tabsEl,timer=null;
+  function h(tag,props,kids){var e=document.createElement(tag);for(var k in props||{}){var v=props[k];if(k==='class')e.className=v;else if(k==='text')e.textContent=v;else if(k.slice(0,2)==='on')e.addEventListener(k.slice(2),v);else if(v!==false&&v!=null)e.setAttribute(k,v)}(kids||[]).forEach(function(c){if(c==null)return;e.appendChild(typeof c==='string'?document.createTextNode(c):c)});return e}
+  function setStatus(t,bad){if(statusEl){statusEl.textContent=t;statusEl.className='ast'+(bad?' bad':'')}}
+  function touch(){dirty=true;setStatus('Unsaved changes');clearTimeout(timer);timer=setTimeout(function(){renderAll()},250)}
+  function fld(label,val,set,o){o=o||{};var inp=h(o.area?'textarea':'input',{type:o.area?null:(o.type||'text'),placeholder:o.ph||'',rows:o.rows||null,inputmode:o.mode||null});inp.value=val==null?'':val;inp.addEventListener('input',function(){set(inp.value);touch()});return h('label',{class:'af'},[h('span',{text:label}),inp])}
+  function chk(label,val,set){var i=h('input',{type:'checkbox'});i.checked=!!val;i.addEventListener('change',function(){set(i.checked);touch()});return h('label',{class:'ack'},[i,h('span',{text:label})])}
+  function mini(text,fn,cls){return h('button',{type:'button',class:'abtn '+(cls||''),onclick:fn,text:text,'aria-label':text})}
+  function move(arr,i,d){var j=i+d;if(j<0||j>=arr.length)return;var t=arr[i];arr[i]=arr[j];arr[j]=t;touch();redraw()}
+  function remove(arr,i,label){if(confirm_(label)){arr.splice(i,1);touch();redraw()}}
+  var pending=null;
+  function confirm_(label){return true}
+  function del(arr,i){return mini('Delete',function(ev){var b=ev.currentTarget;if(b.dataset.sure){arr.splice(i,1);touch();redraw()}else{b.dataset.sure='1';b.textContent='Tap again to delete';setTimeout(function(){if(b.isConnected){delete b.dataset.sure;b.textContent='Delete'}},3000)}},'danger')}
+  function bar(arr,i){return h('div',{class:'arow tools2'},[mini('↑',function(){move(arr,i,-1)}),mini('↓',function(){move(arr,i,1)}),del(arr,i)])}
+  function numv(v){var n=parseInt(String(v).replace(/[^\d]/g,''),10);return isNaN(n)?0:n}
+
+  /* image upload */
+  function prep(file){return new Promise(function(res,rej){var img=new Image(),u=URL.createObjectURL(file);img.onload=function(){var m=1600,s=Math.min(1,m/Math.max(img.naturalWidth,img.naturalHeight)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(img.naturalWidth*s));c.height=Math.max(1,Math.round(img.naturalHeight*s));var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(function(b){b?res(b):rej(new Error('Could not read this image'))},'image/jpeg',.86)};img.onerror=function(){URL.revokeObjectURL(u);rej(new Error('This file is not an image'))};img.src=u})}
+  function upload(file){
+    if(!assets)return Promise.reject(new Error('Photo upload is not available in this view'));
+    return prep(file).then(function(b){return assets.upload(b,{type:'image/jpeg'})}).then(function(r){return r.url||('/_blob/'+r.id)});
+  }
+  function pickFiles(multi,cb){var i=h('input',{type:'file',accept:'image/*'});if(multi)i.multiple=true;i.addEventListener('change',function(){if(i.files&&i.files.length)cb([].slice.call(i.files))});i.click()}
+  function uploadMsg(e){return 'Upload failed: '+((e&&(e.message||e.code))||'unknown error')}
+
+  /* ---- tabs ---- */
+  function tabPhotos(){
+    var wrap=h('div',{class:'agrid'});
+    if(!assets)wrap.appendChild(h('p',{class:'anote',text:'Photo upload is not enabled in this view. Open the page as its owner to upload.'}));
+    wrap.appendChild(h('h3',{text:'Page photos'}));
+    var slots=[['hero1','Home: large arch'],['hero2','Home: top right'],['hero3','Home: tall right'],['hero4','Home: bottom left'],['portrait','Shakila portrait'],['salon','Salon photo'],['door1','Makeup Studio card'],['door2','Salon card'],['look1','Bridal look'],['look2','Goddess look'],['look3','HD look']];
+    slots.forEach(function(s){
+      var st=h('span',{class:'ast2'});
+      wrap.appendChild(h('div',{class:'acard arow'},[h('img',{class:'athumb',src:S.images[s[0]],alt:''}),h('div',{class:'agrow'},[h('b',{text:s[1]}),st]),mini('Replace photo',function(){pickFiles(false,function(fs){st.textContent='Uploading…';upload(fs[0]).then(function(u){S.images[s[0]]=u;touch();redraw()}).catch(function(e){st.textContent=uploadMsg(e)})})})]));
+    });
+    [['gallery','Portfolio gallery'],['bts','Round photos under the gallery']].forEach(function(g){
+      var arr=S[g[0]],box=h('div',{class:'acard'}),st=h('p',{class:'anote'});
+      box.appendChild(h('h3',{text:g[1]}));
+      arr.forEach(function(it,i){
+        box.appendChild(h('div',{class:'arow'},[h('img',{class:'athumb',src:it.src,alt:''}),h('div',{class:'agrow'},[fld('Caption',it.cap,function(v){it.cap=v})]),bar(arr,i)]));
+      });
+      box.appendChild(mini('Add photos',function(){pickFiles(true,function(fs){
+        var n=0;st.textContent='Uploading 0 of '+fs.length+'…';
+        fs.reduce(function(p,f){return p.then(function(){return upload(f).then(function(u){arr.push({src:u,cap:''});n++;st.textContent='Uploading '+n+' of '+fs.length+'…'})})},Promise.resolve()).then(function(){touch();redraw()}).catch(function(e){st.textContent=uploadMsg(e);if(n){touch();redraw()}});
+      })},'primary'));
+      box.appendChild(st);wrap.appendChild(box);
+    });
+    return wrap;
+  }
+  function tabPrices(){
+    var wrap=h('div',{class:'agrid'});
+    S.menu.forEach(function(c,ci){
+      var box=h('div',{class:'acard'});
+      box.appendChild(h('div',{class:'arow'},[h('b',{class:'agrow',text:c.n+' '+c.e}),bar(S.menu,ci)]));
+      box.appendChild(h('div',{class:'arow'},[fld('Title',c.n,function(v){c.n=v}),fld('Highlighted word',c.e,function(v){c.e=v})]));
+      box.appendChild(fld('Note under the title (optional)',c.s,function(v){c.s=v}));
+      c.i.forEach(function(x,k){
+        box.appendChild(h('div',{class:'arow price'},[fld('Service',x[0],function(v){x[0]=v}),fld('Price ₹',x[1],function(v){x[1]=numv(v)},{mode:'numeric'}),fld('To ₹ (range)',x[2]||'',function(v){var n=numv(v);if(n)x[2]=n;else x.length=2},{mode:'numeric'}),mini('✕',function(){c.i.splice(k,1);touch();redraw()},'danger')]));
+      });
+      box.appendChild(mini('Add a service',function(){c.i.push(['New service',0]);touch();redraw()},'primary'));
+      wrap.appendChild(box);
+    });
+    wrap.appendChild(mini('Add a category',function(){S.menu.push({id:uid(),n:'New',e:'category',s:'',i:[['New service',0]]});touch();redraw()},'primary'));
+    return wrap;
+  }
+  function tabPackages(){
+    var wrap=h('div',{class:'agrid'});
+    wrap.appendChild(h('h3',{text:'Wedding packages'}));
+    S.packages.forEach(function(p,i){
+      var box=h('div',{class:'acard'});
+      box.appendChild(h('div',{class:'arow'},[h('b',{class:'agrow',text:p.name||'Package'}),bar(S.packages,i)]));
+      box.appendChild(h('div',{class:'arow'},[fld('Name',p.name,function(v){p.name=v}),fld('Price ₹',p.price,function(v){p.price=numv(v)},{mode:'numeric'})]));
+      box.appendChild(fld('Makeup brands (comma separated)',(p.brands||[]).join(', '),function(v){p.brands=v.split(',').map(function(x){return x.trim()}).filter(Boolean)}));
+      box.appendChild(fld('What is included (one per line)',(p.items||[]).join('\n'),function(v){p.items=lines(v)},{area:1,rows:7}));
+      box.appendChild(chk('Highlight as top tier',p.feat,function(v){p.feat=v}));
+      wrap.appendChild(box);
+    });
+    wrap.appendChild(mini('Add a package',function(){S.packages.push({name:'New',price:0,brands:[],items:['First item'],feat:false});touch();redraw()},'primary'));
+    wrap.appendChild(h('h3',{text:'Groom and bridesmaid sessions'}));
+    S.sessions.forEach(function(g,gi){
+      var box=h('div',{class:'acard'});
+      box.appendChild(h('div',{class:'arow'},[fld('Group title',g.title,function(v){g.title=v}),bar(S.sessions,gi)]));
+      g.list.forEach(function(m,mi){
+        var sub=h('div',{class:'asub'});
+        sub.appendChild(h('div',{class:'arow'},[fld('Session',m.title,function(v){m.title=v}),fld('Price ₹',m.price,function(v){m.price=numv(v)},{mode:'numeric'}),bar(g.list,mi)]));
+        sub.appendChild(fld('Included (one per line)',(m.items||[]).join('\n'),function(v){m.items=lines(v)},{area:1,rows:4}));
+        box.appendChild(sub);
+      });
+      box.appendChild(mini('Add a session',function(){g.list.push({title:'New session',price:0,items:['First item']});touch();redraw()}));
+      wrap.appendChild(box);
+    });
+    wrap.appendChild(mini('Add a group',function(){S.sessions.push({title:'New group',list:[{title:'New session',price:0,items:['First item']}]});touch();redraw()},'primary'));
+    wrap.appendChild(h('h3',{text:'Terms and conditions'}));
+    var tb=h('div',{class:'acard'});
+    S.terms.forEach(function(t,i){tb.appendChild(h('div',{class:'asub'},[h('div',{class:'arow'},[fld('Heading',t.t,function(v){t.t=v}),bar(S.terms,i)]),fld('Text',t.d,function(v){t.d=v},{area:1,rows:2})]))});
+    tb.appendChild(mini('Add a term',function(){S.terms.push({t:'New term',d:''});touch();redraw()}));
+    tb.appendChild(fld('Highlighted line',S.noref,function(v){S.noref=v}));
+    wrap.appendChild(tb);
+    return wrap;
+  }
+  function tabCourses(){
+    var wrap=h('div',{class:'agrid'});
+    S.courses.forEach(function(g,gi){
+      var box=h('div',{class:'acard'});
+      box.appendChild(h('div',{class:'arow'},[fld('Group title',g.title,function(v){g.title=v}),bar(S.courses,gi)]));
+      g.list.forEach(function(c,ci){
+        var sub=h('div',{class:'asub'});
+        sub.appendChild(h('div',{class:'arow'},[fld('Course',c.title,function(v){c.title=v}),fld('Fee ₹',c.fee,function(v){c.fee=numv(v)},{mode:'numeric'}),bar(g.list,ci)]));
+        sub.appendChild(fld('Duration',c.dur,function(v){c.dur=v}));
+        sub.appendChild(fld('What you learn (one per line)',(c.items||[]).join('\n'),function(v){c.items=lines(v)},{area:1,rows:6}));
+        sub.appendChild(chk('Show the list open by default',c.open,function(v){c.open=v}));
+        box.appendChild(sub);
+      });
+      box.appendChild(mini('Add a course',function(){g.list.push({title:'New course',fee:0,dur:'',items:['First topic'],open:false});touch();redraw()}));
+      wrap.appendChild(box);
+    });
+    wrap.appendChild(mini('Add a group',function(){S.courses.push({title:'New courses',list:[{title:'New course',fee:0,dur:'',items:['First topic'],open:false}]});touch();redraw()},'primary'));
+    var b2=h('div',{class:'acard'});
+    b2.appendChild(fld('Complimentary classes (one per line)',(S.comp||[]).join('\n'),function(v){S.comp=lines(v)},{area:1,rows:6}));
+    b2.appendChild(fld('Payment note for every course',S.courseTerms,function(v){S.courseTerms=v},{area:1,rows:3}));
+    wrap.appendChild(b2);
+    return wrap;
+  }
+  function tabText(){
+    var wrap=h('div',{class:'agrid'}),T=S.text;
+    [['tag','Small label above the name',1],['lead','Home introduction',3],['about1','About Shakila, paragraph 1',4],['about2','About Shakila, paragraph 2',3],['salon','Salon description',4],['bookIntro','Booking introduction',3]].forEach(function(r){wrap.appendChild(fld(r[1],T[r[0]],function(v){T[r[0]]=v},{area:1,rows:r[2]}))});
+    return wrap;
+  }
+  function tabContact(){
+    var wrap=h('div',{class:'agrid'}),C=S.contact,P=S.stats;
+    wrap.appendChild(h('div',{class:'acard'},[
+      h('h3',{text:'Contact'}),
+      fld('WhatsApp number with country code, digits only',C.wa,function(v){C.wa=v.replace(/[^\d]/g,'')},{mode:'numeric',ph:'917200420046'}),
+      fld('WhatsApp number as shown on the page',C.waShow,function(v){C.waShow=v},{ph:'72004 20046'}),
+      fld('Phone numbers for calls (comma separated)',(C.calls||[]).join(', '),function(v){C.calls=v.split(',').map(function(x){return x.trim()}).filter(Boolean)}),
+      fld('Instagram username (no @)',C.insta,function(v){C.insta=v.replace(/^@/,'').trim()}),
+      fld('YouTube channel link (https://…)',C.youtube,function(v){C.youtube=v.trim()}),
+      fld('Google Maps link for the salon',C.maps,function(v){C.maps=v.trim()}),
+      fld('Salon address',C.address,function(v){C.address=v}),
+      fld('Opening hours (shown on the page when filled)',C.hours,function(v){C.hours=v},{ph:'Mon to Sat, 10 AM to 8 PM'})
+    ]));
+    wrap.appendChild(h('div',{class:'acard'},[
+      h('h3',{text:'Numbers on the home page'}),
+      fld('Instagram followers',P.followers,function(v){P.followers=v}),
+      fld('Posts of work',P.posts,function(v){P.posts=v}),
+      fld('Google rating',P.rating,function(v){P.rating=v})
+    ]));
+    function slotStr(a){return (a||[]).map(function(t){return t.slice(0,2)+':'+t.slice(2)}).join(', ')}
+    function slotParse(v){return v.split(',').map(function(x){var m=x.trim().match(/^(\d{1,2}):?(\d{2})$/);return m?('0'+m[1]).slice(-2)+m[2]:null}).filter(Boolean)}
+    wrap.appendChild(h('div',{class:'acard'},[
+      h('h3',{text:'Appointment times'}),
+      h('p',{class:'anote',text:'24-hour format, comma separated. Example: 10:00, 11:00, 14:00'}),
+      fld('Makeup Studio times',slotStr(S.slots.makeup),function(v){S.slots.makeup=slotParse(v)}),
+      fld('Beauty Salon times',slotStr(S.slots.salon),function(v){S.slots.salon=slotParse(v)})
+    ]));
+    return wrap;
+  }
+
+  var TABS=[['photos','Photos',tabPhotos],['prices','Salon prices',tabPrices],['packages','Packages',tabPackages],['courses','Courses',tabCourses],['text','Text',tabText],['contact','Contact',tabContact]];
+  function redraw(){
+    if(!bodyEl)return;
+    var top=bodyEl.scrollTop;bodyEl.textContent='';
+    var t=TABS.filter(function(x){return x[0]===tab})[0];
+    bodyEl.appendChild(t[2]());bodyEl.scrollTop=top;
+    tabsEl.querySelectorAll('button').forEach(function(b){b.className='atab'+(b.dataset.t===tab?' on':'')});
+  }
+
+  /* ---- build + publish the whole page ---- */
+  function buildDoc(){
+    var css=document.getElementById('site-css').textContent;
+    var shell=document.getElementById('shell').innerHTML;
+    var json=JSON.stringify(S).replace(/</g,'\\u003c');
+    var app=document.getElementById('app').textContent;
+    return PREFIX+'<title>Makeup by Shakila</title>\n<meta name="claude:viewport-fit-sides" content="cover">\n<link rel="stylesheet" href="'+FONT+'">\n<style id="site-css">'+css+'</style>\n<template id="shell">'+shell+'</template>\n<script type="application/json" id="site-data">'+json+CLOSE_S+'\n<script id="app">'+app+CLOSE_S+'\n'+SUFFIX;
+  }
+  window.__buildDoc=buildDoc;
+  function save(btn){
+    btn.disabled=true;setStatus('Publishing…');
+    var doc='';
+    art.publish(doc).then(function(){dirty=false;setStatus('Saved. The live website is updated.')}).catch(function(e){
+      btn.disabled=false;
+      var c=e&&e.code;
+      if(c==='conflict')setStatus('Someone else published first. The page is reloading with their version; make your edits again.',true);
+      else if(c==='not_writer'||c==='not_granted'||c==='not_declared')setStatus('You do not have permission to publish this page.',true);
+      else if(c==='too_large')setStatus('The page is too large to publish. Remove some photos.',true);
+      else if(c==='rate_limited')setStatus('Publishing too often. Wait a moment and try again.',true);
+      else setStatus('Could not publish. Try again in a moment.',true);
+    });
+  }
+  function openDrawer(){
+    if(drawer){drawer.hidden=false;redraw();return}
+    statusEl=h('span',{class:'ast',text:'No changes yet'});
+    var saveBtn=h('button',{type:'button',class:'btn fill sm',text:'Save and publish'});
+    saveBtn.addEventListener('click',function(){save(saveBtn)});
+    tabsEl=h('div',{class:'atabs'},TABS.map(function(t){var b=h('button',{type:'button',class:'atab','data-t':t[0],text:t[1]});b.addEventListener('click',function(){tab=t[0];redraw()});return b}));
+    bodyEl=h('div',{class:'adm-b'});
+    var close=h('button',{type:'button',class:'btn sm',text:'Close'});
+    close.addEventListener('click',function(){drawer.hidden=true});
+    drawer=h('aside',{class:'adm','aria-label':'Edit site'},[
+      h('div',{class:'adm-h'},[h('div',{},[h('b',{text:'Edit site'}),h('br'),statusEl]),h('div',{class:'arow'},[close,saveBtn])]),
+      tabsEl,bodyEl]);
+    document.body.appendChild(drawer);redraw();
+  }
+  var fab=h('button',{type:'button',class:'editfab',text:'Edit site'});
+  fab.addEventListener('click',openDrawer);
+  document.body.appendChild(fab);
+}
+})();
