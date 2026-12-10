@@ -365,11 +365,11 @@ footer{background:#170b07!important;color:#f6ece1}footer a,footer .logo{color:#f
 .hero2 .cta:before{content:"";display:block;width:140px;height:1px;background:linear-gradient(90deg,transparent,var(--hi),transparent);margin:0 auto 22px;flex-basis:100%}
 .hero2 .cta{flex-wrap:wrap}
 .btn{text-transform:uppercase;letter-spacing:.14em;font-size:12px!important;font-weight:500!important;border-radius:2px!important}
-.feat{background:var(--bg);border-bottom:1px solid var(--line)}
-.feat .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
-.feat div{padding:26px 18px;text-align:center;border-left:1px solid var(--line);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
-.feat div:first-child{border-left:0}.feat b{display:block;color:var(--hi);font-size:18px;margin-bottom:6px;font-weight:400}.feat small{display:block;margin-top:4px;color:var(--mute);letter-spacing:.04em;text-transform:none;font-size:13px}
-@media(max-width:700px){.feat .wrap{grid-template-columns:1fr 1fr}.feat div:nth-child(3){border-left:0}.feat div{border-top:1px solid var(--line)}}
+.fstrip{background:var(--bg);border-bottom:1px solid var(--line)}
+.fstrip .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.fstrip div{padding:26px 18px;text-align:center;border-left:1px solid var(--line);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
+.fstrip div:first-child{border-left:0}.fstrip b{display:block;color:var(--hi);font-size:18px;margin-bottom:6px;font-weight:400}.fstrip small{display:block;margin-top:4px;color:var(--mute);letter-spacing:.04em;text-transform:none;font-size:13px}
+@media(max-width:700px){.fstrip .wrap{grid-template-columns:1fr 1fr}.fstrip div:nth-child(3){border-left:0}.fstrip div{border-top:1px solid var(--line)}}
 .pk,.mini,.cc,.rv,.look,.door{border:1px solid color-mix(in srgb,var(--hi) 45%,transparent)!important;border-radius:3px!important}
 .bento figure{border-radius:200px 200px 3px 3px!important}
 
@@ -404,19 +404,41 @@ h1{font-size:clamp(3.4rem,9.5vw,8.5rem)!important;line-height:1.02!important}
 h2{font-size:clamp(2rem,4.2vw,3.6rem)!important;line-height:1.05!important}
 .hl,.hero2 .hl,h1 em,h2 em,em{font-family:'DM Serif Display',serif!important;font-style:italic!important;font-weight:400!important;font-size:1em!important;color:var(--hi)!important}
 .head{text-align:left}.head h2,.panel-title b{text-align:left;text-transform:none}.head h2:before,.head h2:after{display:none}.head p{text-align:left;margin-left:0;max-width:36rem;color:var(--mute)}
-.eyebrow,.pill,.feat div,.hnav a{font-size:.72rem!important;letter-spacing:.28em!important;text-transform:uppercase;font-weight:500}
+.eyebrow,.pill,.fstrip div,.hnav a{font-size:.72rem!important;letter-spacing:.28em!important;text-transform:uppercase;font-weight:500}
 .btn{border-radius:999px!important;text-transform:none!important;letter-spacing:.01em!important;font-size:16px!important;font-weight:400!important}
 .btn.fill{background:#2e0a0d!important;color:#fbfffa!important;border-color:#2e0a0d!important;box-shadow:0 22px 50px -18px #000000b3,0 0 0 1px #e7c98b73}
 .hero2 .btn.fill{background:#2e0a0d!important;color:#fbfffa!important;border-color:#e7c98b!important}
 .hero2 .btn:not(.fill){border-color:#fbfffa66!important;color:#fbfffa!important}
 .hbook{background:#fbfffa!important;color:#bf1922!important;border:0!important;font-size:11.5px!important;letter-spacing:.14em!important;text-transform:uppercase!important;font-weight:500!important}
 .pk,.mini,.cc,.rv,.look,.door{border:1px solid #2a0e0e24!important;border-radius:4px!important;box-shadow:0 20px 40px -30px #2a0e0e59}
-.pk.feat{background:#1d0608!important;color:#fbfffa;border-radius:25.6px!important;box-shadow:0 0 0 1px #c9a46a59,0 60px 120px -50px #000000e6!important}
+.pk.fstrip{background:#1d0608!important;color:#fbfffa;border-radius:25.6px!important;box-shadow:0 0 0 1px #c9a46a59,0 60px 120px -50px #000000e6!important}
 .pk.feat .pk-name,.pk.feat li,.pk.feat .pk-price,.pk.feat .eyebrow{color:#fbfffa!important}
 .ticker{background:#2e0a0d!important}
 .manifesto .big{font-size:clamp(1.6rem,3.4vw,2.8rem)!important;line-height:1.2!important}
 footer,footer *{color:#fbfffa}
 .reviews{background:#f3e2dd!important}
+
+.panel>section,.reviews,.doors,.manifesto,.book,.menu{content-visibility:auto;contain-intrinsic-size:1px 800px}
+img{decoding:async}
+.fly{position:absolute;top:5.2rem;left:0;z-index:3;width:max-content;color:#fbfffa;cursor:pointer;will-change:transform;animation:fly-across 20s linear .6s infinite both;text-decoration:none}
+.fly:hover{animation-play-state:paused}
+.fly__in{display:flex;align-items:center;filter:drop-shadow(0 10px 14px #1d060859);animation:fly-bob 3.4s ease-in-out infinite alternate}
+.fly__banner{background:#fbfffa;color:#2a0e0e;white-space:nowrap;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,.8rem 50%);padding:.5rem 1.1rem .55rem 1.6rem;line-height:1.15;display:grid;gap:.1rem;transition:background .32s}
+.fly:hover .fly__banner{background:#e7c98b}
+.fly__t{font:400 clamp(.82rem,3.6vw,1.35rem) 'DM Serif Display',serif}
+.fly__m{font:500 clamp(.62rem,2.6vw,.78rem) 'Jost',sans-serif;letter-spacing:.06em;color:#9e1119}
+.fly__tow{width:clamp(.8rem,2.5vw,1.8rem);height:2.4rem;flex:none;opacity:.8}
+.fly__heli{width:clamp(4.4rem,11vw,7rem);height:auto;flex:none;overflow:visible;transform-origin:55% 35%;animation:fly-pitch 20s linear .6s infinite both}
+.fly__rotor{transform-box:fill-box;transform-origin:50%;animation:fly-spin .16s linear infinite}
+.fly__tail{transform-box:fill-box;transform-origin:50%;animation:fly-turn .22s linear infinite}
+@keyframes fly-across{0%{animation-timing-function:cubic-bezier(.22,.61,.36,1);transform:translate(-100%)}28%,60%{animation-timing-function:cubic-bezier(.55,0,.8,.4);transform:translate(calc(50vw - 50%))}88%,100%{transform:translate(100vw)}}
+@keyframes fly-pitch{0%,16%{transform:rotate(6deg)}28%,60%{transform:rotate(0)}72%,100%{transform:rotate(7deg)}}
+@keyframes fly-bob{0%{transform:translateY(-3px)}100%{transform:translateY(4px)}}
+@keyframes fly-spin{0%,100%{opacity:.95;transform:scaleX(1)}50%{opacity:.55;transform:scaleX(.12)}}
+@keyframes fly-turn{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.fly,.fly *{animation:none!important}.fly{transform:translate(calc(50vw - 50%))}}
+.hero2{padding-top:clamp(7rem,15vh,9rem)!important}
+.pk.feat li:before,.pk.feat li::before{color:#e7c98b!important}
 </style></head><body>
 <header>
   <div class="wrap">
@@ -427,7 +449,7 @@ footer,footer *{color:#fbfffa}
 </header>
 
 <main id="top">
-<div class="hero2">
+<div class="hero2"><a class="fly js-wa" data-text="Hi Shakila, I would like to book my bridal date." href="#" target="_blank" rel="noopener" aria-label="Book your bridal date on WhatsApp"><span class="fly__in"><span class="fly__banner"><span class="fly__t">Book your bridal date</span><span class="fly__m">WhatsApp Shakila</span></span><svg class="fly__tow" viewBox="0 0 20 40" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M0 20 L20 6 M0 20 L20 34"/></svg><svg class="fly__heli" viewBox="0 0 120 64" aria-hidden="true"><g fill="currentColor"><ellipse cx="46" cy="34" rx="30" ry="15"/><path d="M70 30 L112 24 L112 30 L72 40 Z"/><rect x="43" y="14" width="6" height="8"/></g><path d="M16 34 Q22 22 36 22 L46 22 L46 34 Z" fill="#1d0608" opacity=".55"/><g stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 56 H72"/><path d="M30 48 V56 M60 48 V56"/></g><g class="fly__rotor"><rect x="6" y="11" width="82" height="3" rx="1.5" fill="currentColor"/></g><g class="fly__tail"><rect x="109" y="14" width="3" height="22" rx="1.5" fill="currentColor"/></g></svg></span></a>
   <div class="wrap">
     <div>
       <span class="pill" data-bind="text.tag"></span>
@@ -447,7 +469,7 @@ footer,footer *{color:#fbfffa}
   </div>
 </div>
 
-<div class="feat"><div class="wrap"><div><b>&#9670;</b>Bridal &amp; Goddess<small>HD makeup that lasts</small></div><div><b>&#9670;</b>Hair styling<small>Set to finish the look</small></div><div><b>&#9670;</b>Divine Beauty salon<small>Madurai · 4.8 on Google</small></div><div><b>&#9670;</b>Academy<small>Learn from Shakila</small></div></div></div>
+<div class="fstrip"><div class="wrap"><div><b>&#9670;</b>Bridal &amp; Goddess<small>HD makeup that lasts</small></div><div><b>&#9670;</b>Hair styling<small>Set to finish the look</small></div><div><b>&#9670;</b>Divine Beauty salon<small>Madurai · 4.8 on Google</small></div><div><b>&#9670;</b>Academy<small>Learn from Shakila</small></div></div></div>
 <div class="ticker" aria-hidden="true"><div>
   <span>Bridal makeup</span><span>Goddess look</span><span>HD makeup</span><span>Hair styling</span><span>Facials</span><span>Mehendi</span><span>Hair colour</span><span>Keratin &amp; botox</span><span>Professional courses</span>
   <span>Bridal makeup</span><span>Goddess look</span><span>HD makeup</span><span>Hair styling</span><span>Facials</span><span>Mehendi</span><span>Hair colour</span><span>Keratin &amp; botox</span><span>Professional courses</span>

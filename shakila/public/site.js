@@ -538,7 +538,7 @@ function frame(){var t=(performance.now()-t0)/1000,H=innerHeight;
   var bx=Math.sin(t*f.sp+f.p)*f.a*.5,by=Math.cos(t*f.sp*.9+f.p)*f.a-u*f.d*26;
   el.style.translate=(bx+f.ox).toFixed(2)+'px '+(by+f.oy).toFixed(2)+'px'}
  requestAnimationFrame(frame)}
-requestAnimationFrame(frame);
+if(!TOUCH)requestAnimationFrame(frame);
 /* hero: gold petals and sparkles that fall, tap to burst */
 var hero=document.querySelector('.hero2');
 if(hero){hero.style.position='relative';
@@ -549,7 +549,7 @@ if(hero){hero.style.position='relative';
  var cols=['#f3dcae','#c9a46a','#e8c98a','#a9824a','#fff3d6'];
  function add(x,y,vx,vy,big){if(P.length>90)P.shift();P.push({x:x,y:y,vx:vx,vy:vy,s:big?5+Math.random()*6:2+Math.random()*3,r:Math.random()*6,vr:(Math.random()-.5)*.1,c:cols[Math.random()*cols.length|0],kind:Math.random()<.5?0:1,life:0,max:big?260:600})}
  hero.addEventListener('pointerdown',function(e){if(e.target.closest('a,button'))return;var b=hero.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;for(var i=0;i<18;i++){var a=-Math.PI/2+(Math.random()-.5)*2.4,v=3+Math.random()*5;add(x,y,Math.cos(a)*v,Math.sin(a)*v,true)}});
- setInterval(function(){if(vis&&!document.hidden)add(Math.random()*W,-10,(Math.random()-.5)*.4,.5+Math.random()*.6,false)},700);
+ if(!TOUCH)setInterval(function(){if(vis&&!document.hidden)add(Math.random()*W,-10,(Math.random()-.5)*.4,.5+Math.random()*.6,false)},700);
  (function draw(){requestAnimationFrame(draw);if(!vis)return;cx.clearRect(0,0,W,Hh);
   for(var i=P.length-1;i>=0;i--){var p=P[i];p.life++;p.vy+=p.max<300?.12:.004;p.vx*=.995;p.x+=p.vx+Math.sin(p.life*.03+p.r)*.25;p.y+=p.vy;p.r+=p.vr;
    var al=Math.max(0,1-p.life/p.max);if(al<=0||p.y>Hh+20){P.splice(i,1);continue}
@@ -588,9 +588,9 @@ function fades(){document.querySelectorAll('#gallery img,.look img,.door img,.be
 fades();setInterval(fades,2000);
 /* drifting gold petals across the whole page, pushed by the cursor */
 var cv=document.createElement('canvas');cv.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50';document.body.appendChild(cv);
-var cx=cv.getContext('2d'),dpr=Math.min(2,devicePixelRatio||1),W=0,H=0;
+var cx=cv.getContext('2d'),dpr=1,W=0,H=0;
 function rs(){W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0)}rs();addEventListener('resize',rs);
-var N=TOUCH?7:13,ps=[],mx=-999,my=-999,lastY=scrollY,cols=['#e7c98b','#c9a46a','#d9b27a'];
+var N=TOUCH?0:8,ps=[],mx=-999,my=-999,lastY=scrollY,cols=['#e7c98b','#c9a46a','#d9b27a'];
 for(var i=0;i<N;i++)ps.push({x:Math.random()*W,y:Math.random()*H,z:.5+Math.random()*1,r:Math.random()*6,vr:(Math.random()-.5)*.02,ph:Math.random()*6.28,ox:0,oy:0,c:cols[i%3],k:i%2});
 if(!TOUCH)addEventListener('pointermove',function(e){mx=e.clientX;my=e.clientY},{passive:true});
 (function loop(t){requestAnimationFrame(loop);if(document.hidden)return;var dy=scrollY-lastY;lastY=scrollY;cx.clearRect(0,0,W,H);
@@ -599,10 +599,4 @@ if(!TOUCH)addEventListener('pointermove',function(e){mx=e.clientX;my=e.clientY},
   if(p.y>H+30)p.y=-30;if(p.y<-40)p.y=H+30;if(p.x>W+30)p.x=-30;if(p.x<-30)p.x=W+30;
   cx.save();cx.globalAlpha=.55;cx.translate(p.x+p.ox,p.y+p.oy);cx.rotate(p.r);cx.fillStyle=p.c;var s=7*p.z;cx.beginPath();
   if(p.k){cx.moveTo(0,-s);cx.lineTo(s*.55,0);cx.lineTo(0,s);cx.lineTo(-s*.55,0);cx.fill()}else{cx.ellipse(0,0,s*.5,s*.85,0,0,6.283);cx.fill()}cx.restore()})})(0);
-/* smooth, eased wheel scrolling (desktop only, not in the admin editor) */
-if(!TOUCH&&!ADM){var tgt=scrollY,cur=scrollY,run=false,own=false;
- function step(){cur+=(tgt-cur)*.1;if(Math.abs(tgt-cur)<.4){cur=tgt;run=false}own=true;scrollTo(0,cur);if(run)requestAnimationFrame(step);else setTimeout(function(){own=false},50)}
- addEventListener('scroll',function(){if(!run&&!own){tgt=cur=scrollY}},{passive:true});
- addEventListener('wheel',function(e){if(e.ctrlKey||e.defaultPrevented)return;var t=e.target;if(t.closest&&t.closest('textarea,select,.lb,.lock,[class*=editor],[class*=drawer],[class*=modal]'))return;
-  e.preventDefault();var max=document.documentElement.scrollHeight-innerHeight;if(!run){cur=scrollY;tgt=scrollY}tgt=Math.max(0,Math.min(max,tgt+e.deltaY*(e.deltaMode===1?32:1)));if(!run){run=true;requestAnimationFrame(step)}},{passive:false})}
 })();
