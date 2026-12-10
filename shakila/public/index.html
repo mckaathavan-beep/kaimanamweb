@@ -360,6 +360,7 @@ em,.hl{font-style:italic;color:var(--hi)}
 .about .stats>div{background:transparent!important;border:1px solid var(--hi)!important}.about .portrait{border-radius:200px 200px 6px 6px;overflow:hidden;max-width:360px}
 footer{background:#170b07!important;color:#f6ece1}footer a,footer .logo{color:#f6ece1}
 .hl,.hero2 .hl,h1 em,h2 em{font-family:'Pinyon Script','Cormorant Garamond',cursive!important;font-style:normal!important;font-weight:400!important;text-transform:none;letter-spacing:0;font-size:1.25em}
+.hl,.hl:before,.hl:after{background:none!important;box-shadow:none!important}
 .hero2 h1{text-transform:uppercase;letter-spacing:.06em;line-height:1.05}
 .hero2 .cta:before{content:"";display:block;width:140px;height:1px;background:linear-gradient(90deg,transparent,var(--hi),transparent);margin:0 auto 22px;flex-basis:100%}
 .hero2 .cta{flex-wrap:wrap}
@@ -371,6 +372,18 @@ footer{background:#170b07!important;color:#f6ece1}footer a,footer .logo{color:#f
 @media(max-width:700px){.feat .wrap{grid-template-columns:1fr 1fr}.feat div:nth-child(3){border-left:0}.feat div{border-top:1px solid var(--line)}}
 .pk,.mini,.cc,.rv,.look,.door{border:1px solid color-mix(in srgb,var(--hi) 45%,transparent)!important;border-radius:3px!important}
 .bento figure{border-radius:200px 200px 3px 3px!important}
+
+@keyframes glint{0%{transform:translateX(-130%)}25%,100%{transform:translateX(130%)}}
+.hero2 .btn.fill,.hbook{position:relative;overflow:hidden}
+.hero2 .btn.fill:after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);animation:glint 5s infinite;pointer-events:none}
+.hero2 .wrap{position:relative;z-index:2}
+.rv.rvl{opacity:0;transform:perspective(1000px) translateX(-6%) rotateY(-70deg);transform-origin:left center;transition:opacity 1s ease var(--d,0ms),transform 1.4s cubic-bezier(.16,.8,.2,1) var(--d,0ms)}
+.rv.rvl.in{opacity:1;transform:none}
+.rvl{transition-delay:var(--d,0ms)}
+.hero2 h1,.hero2 .pill,.hero2 .lead,.hero2 .cta,.hero2 .mstats{animation:rise 1.1s cubic-bezier(.16,.8,.2,1) both}
+.hero2 .pill{animation-delay:.1s}.hero2 h1{animation-delay:.25s}.hero2 .lead{animation-delay:.5s}.hero2 .cta{animation-delay:.7s}.hero2 .mstats{animation-delay:.9s}
+@keyframes rise{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.hero2 *{animation:none!important}}
 .reviews{padding:72px 0;background:var(--lilac)}
 .rv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:28px}
 .rv{margin:0;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:22px;display:flex;flex-direction:column;gap:12px}
