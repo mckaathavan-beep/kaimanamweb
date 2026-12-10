@@ -342,6 +342,20 @@ em,.hl{font-style:italic;color:var(--hi)}
 .head h2:before,.head h2:after{content:"";display:inline-block;width:8%;height:1px;background:var(--hi);vertical-align:middle;margin:0 .6em}
 .head p{text-align:center;margin-left:auto;margin-right:auto}
 .ticker{background:var(--pinkd)!important}
+.hnav{display:flex;gap:22px;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}.hnav a{color:var(--ink);text-decoration:none}.hnav a:hover{color:var(--pink)}
+@media(max-width:1000px){.hnav{display:none}}
+.hero2{min-height:88vh;display:grid;align-items:center;text-align:center}
+.hero2 .wrap{display:flex!important;flex-direction:column;align-items:center;gap:40px}
+.hero2 h1{font-size:clamp(56px,10vw,128px)!important}
+.hero2 .lead{max-width:60ch;margin-inline:auto}.hero2 .cta,.hero2 .mstats{justify-content:center}
+.hero2 .bento{grid-template-rows:none!important;display:grid!important;grid-template-columns:repeat(4,1fr);gap:14px;width:100%;max-width:1000px;position:static}
+.hero2 .bento figure{grid-row:auto!important;grid-column:auto!important;position:static!important;width:auto!important;height:auto!important;aspect-ratio:3/4;margin:0;border-radius:200px 200px 6px 6px!important;overflow:hidden;transform:none!important}
+.hero2 .bento img{width:100%;height:100%;object-fit:cover}.hero2 .sticker{display:none}
+.manifesto{padding:90px 0;text-align:center}.manifesto .big{font:500 clamp(26px,3.6vw,44px)/1.3 'Cormorant Garamond',serif;max-width:26em;margin:18px auto 0;color:var(--ink)}
+.about{background:linear-gradient(160deg,#5a0c1a,#3a0610)!important;color:#f6ece1}
+.about h2,.about b,.about p,.about small{color:#f6ece1!important}.about .eyebrow{color:var(--hi)!important}
+.about .stats>div{background:transparent!important;border:1px solid var(--hi)!important}.about .portrait{border-radius:200px 200px 6px 6px;overflow:hidden;max-width:360px}
+footer{background:#3a0610!important;color:#f6ece1}footer a,footer .logo{color:#f6ece1}
 .reviews{padding:72px 0;background:var(--lilac)}
 .rv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:28px}
 .rv{margin:0;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:22px;display:flex;flex-direction:column;gap:12px}
@@ -359,7 +373,7 @@ em,.hl{font-style:italic;color:var(--hi)}
   <div class="wrap">
     <a class="logo" href="#top"><span class="lg">Makeup by </span><b>Shakila</b></a>
     <div class="tabs" role="tablist" aria-label="Category"><a class="tab on" href="#makeup" data-go="makeup" role="tab">Makeup</a><a class="tab" href="#salon" data-go="salon" role="tab">Salon</a></div>
-    <a class="btn sm hbook" href="#book">Book</a>
+    <nav class="hnav"><a href="#reviews">Reviews</a><a href="#about">About</a><a href="#packages">Packages</a><a href="#work">Portfolio</a><a href="#academy">Academy</a><a href="#book">Contact</a></nav><a class="btn sm hbook js-wa" href="#" target="_blank" rel="noopener">WhatsApp</a>
   </div>
 </header>
 
@@ -370,7 +384,7 @@ em,.hl{font-style:italic;color:var(--hi)}
       <span class="pill" data-bind="text.tag"></span>
       <h1>Makeup <span class="hl">by Shakila</span></h1>
       <p class="lead" data-bind="text.lead"></p>
-      <div class="cta"><a class="btn fill" href="#book">Book an appointment</a><a class="btn" href="#packages" data-go="makeup">Wedding packages</a></div>
+      <div class="cta"><a class="btn fill" href="#work" data-go="makeup">See my brides</a><a class="btn js-wa" href="#" target="_blank" rel="noopener">WhatsApp me</a></div>
       <div class="mstats"><div><b data-bind="stats.followers"></b><small>Instagram family</small></div><div><b data-bind="stats.rating"></b><small>Google rating</small></div><div><b data-bind="stats.posts"></b><small>Posts of work</small></div></div>
     </div>
     <div class="bento">
@@ -389,26 +403,33 @@ em,.hl{font-style:italic;color:var(--hi)}
   <span>Bridal makeup</span><span>Goddess look</span><span>HD makeup</span><span>Hair styling</span><span>Facials</span><span>Mehendi</span><span>Hair colour</span><span>Keratin &amp; botox</span><span>Professional courses</span>
 </div></div>
 
-<section class="doors" id="choose"><div class="wrap">
-  <div class="head"><h2>Two ways to <em>glow</em></h2><p>Choose the studio for makeup and hair artistry, or the salon for everyday beauty care with a full price list.</p></div>
-  <div class="door-grid">
-    <button type="button" class="door" data-go="makeup"><span class="arch"><img data-img="door1" src="/img/b2.jpg" alt=""></span><span class="dt">Makeup Studio</span><span class="dd">Bridal · Goddess · HD · Hair · Mehendi · Academy</span><span class="go">Enter the studio →</span></button>
-    <button type="button" class="door" data-go="salon"><span class="arch"><img data-img="door2" src="/img/salon.jpg" alt=""></span><span class="dt">Divine Beauty Salon</span><span class="dd">Threading · Waxing · Facials · Hair care · Colour</span><span class="go">See the price menu →</span></button>
-  </div>
-</div></section>
+
+
+<section class="manifesto" id="manifesto"><div class="wrap"><div class="eyebrow">The studio</div><p class="big" data-bind="text.about1"></p></div></section>
+
+<section class="reviews" id="reviews" hidden><div class="wrap"><div class="head"><h2>Kind words from <em>clients</em></h2><p>Real Google reviews of Divine Beauty, Madurai.</p></div><div class="rv-grid" id="rv"></div><p class="rv-src"><a class="js-maps" href="#" target="_blank" rel="noopener">Read all reviews on Google Maps</a></p></div></section>
+
+
 
 <section class="about" id="about"><div class="wrap">
   <div class="portrait"><img data-img="portrait" src="/img/shakila.jpg" alt="Shakila, makeup artist and founder"></div>
   <div>
     <div class="eyebrow">The artist</div>
     <h2>The name behind <em>every look</em></h2>
-    <p data-bind="text.about1"></p>
     <p data-bind="text.about2"></p>
     <div class="stats">
       <div><b data-bind="stats.followers"></b><small>Instagram family</small></div>
       <div><b data-bind="stats.posts"></b><small>Posts of work</small></div>
       <div><b data-bind="stats.rating"></b><small>Google rating</small></div>
     </div>
+  </div>
+</div></section>
+
+<section class="doors" id="choose"><div class="wrap">
+  <div class="head"><h2>Two ways to <em>glow</em></h2><p>Choose the studio for makeup and hair artistry, or the salon for everyday beauty care with a full price list.</p></div>
+  <div class="door-grid">
+    <button type="button" class="door" data-go="makeup"><span class="arch"><img data-img="door1" src="/img/b2.jpg" alt=""></span><span class="dt">Makeup Studio</span><span class="dd">Bridal · Goddess · HD · Hair · Mehendi · Academy</span><span class="go">Enter the studio →</span></button>
+    <button type="button" class="door" data-go="salon"><span class="arch"><img data-img="door2" src="/img/salon.jpg" alt=""></span><span class="dt">Divine Beauty Salon</span><span class="dd">Threading · Waxing · Facials · Hair care · Colour</span><span class="go">See the price menu →</span></button>
   </div>
 </div></section>
 
@@ -466,7 +487,9 @@ em,.hl{font-style:italic;color:var(--hi)}
 </div></section>
 </div>
 
-<section class="reviews" id="reviews" hidden><div class="wrap"><div class="head"><h2>Kind words from <em>clients</em></h2><p>Real Google reviews of Divine Beauty, Madurai.</p></div><div class="rv-grid" id="rv"></div><p class="rv-src"><a class="js-maps" href="#" target="_blank" rel="noopener">Read all reviews on Google Maps</a></p></div></section>
+
+
+
 
 <section class="book" id="book"><div class="wrap">
   <div>
