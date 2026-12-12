@@ -417,8 +417,8 @@ function initEditor(art,assets){
     var wrap=h('div',{class:'agrid'}),C=S.contact,P=S.stats;
     wrap.appendChild(h('div',{class:'acard'},[
       h('h3',{text:'Contact'}),
-      fld('WhatsApp number with country code, digits only',C.wa,function(v){C.wa=v.replace(/[^\d]/g,'')},{mode:'numeric',ph:'917200420046'}),
-      fld('WhatsApp number as shown on the page',C.waShow,function(v){C.waShow=v},{ph:'72004 20046'}),
+      fld('WhatsApp number with country code, digits only',C.wa,function(v){C.wa=v.replace(/[^\d]/g,'')},{mode:'numeric',ph:'917200420047'}),
+      fld('WhatsApp number as shown on the page',C.waShow,function(v){C.waShow=v},{ph:'72004 20047'}),
       fld('Phone numbers for calls (comma separated)',(C.calls||[]).join(', '),function(v){C.calls=v.split(',').map(function(x){return x.trim()}).filter(Boolean)}),
       fld('Instagram username (no @)',C.insta,function(v){C.insta=v.replace(/^@/,'').trim()}),
       fld('YouTube channel link (https://…)',C.youtube,function(v){C.youtube=v.trim()}),
