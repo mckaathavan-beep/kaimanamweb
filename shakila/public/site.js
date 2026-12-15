@@ -1,3 +1,6 @@
+var ICO=[[/thread/i,'🧵'],[/razor/i,'🪒'],[/wax/i,'🍯'],[/de-?tan|bleach/i,'☀️'],[/clean ?up|cleanup/i,'🧼'],[/facial/i,'💆‍♀️'],[/pedi|leg cleanup/i,'🦶'],[/mani|arm cleanup/i,'💅'],[/colou?r|grey|streak|lighten|highlight|shade/i,'🎨'],[/botox|straighten|smooth|treatment|spa|dandruff|lice|split/i,'🧴'],[/oil|massage/i,'🌿'],[/wash|blow|dry|setting|curl|iron|style/i,'💨'],[/bang|fringe/i,'✨'],[/cut|trim|bob|layer|u cut|v cut|step/i,'✂️']];
+var CICO={threading:'🧵',razor:'🪒',facewax:'🍯',bodywax:'🍯',skin:'🌸',facial:'💆‍♀️',pedi:'🦶',mani:'💅',wash:'💨',care:'🌿',cuts:'✂️',bangs:'✨',treat:'🧴',colour:'🎨'};
+function ico(t){for(var i=0;i<ICO.length;i++)if(ICO[i][0].test(t))return ICO[i][1];return '✿'}
 (function(){
 var PREFIX='<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>\n';
 var SUFFIX='</body></html>';
@@ -79,10 +82,10 @@ function renderMenu(){
   S.menu.forEach(function(c){
     var vals=c.i.map(function(x){return +x[1]||0}),from=vals.length?Math.min.apply(null,vals):0;
     b+='<a href="#c-'+esc(c.id)+'" data-id="'+esc(c.id)+'">'+esc(c.n)+' '+esc(c.e)+'</a>';
-    h+='<div class="cat" id="c-'+esc(c.id)+'"><header><h3>'+esc(c.n)+' <em>'+esc(c.e)+'</em></h3><span class="from">From '+fmt(from)+'</span></header>'+(c.s?'<p class="sub">'+esc(c.s)+'</p>':'')+'<div class="rows">';
+    h+='<div class="cat" id="c-'+esc(c.id)+'"><header><h3><span class="cic">'+(CICO[c.id]||'✿')+'</span> '+esc(c.n)+' <em>'+esc(c.e)+'</em></h3><span class="from">From '+fmt(from)+'</span></header>'+(c.s?'<p class="sub">'+esc(c.s)+'</p>':'')+'<div class="rows">';
     c.i.forEach(function(x,k){
       var key=c.id+'-'+k;items[key]={n:x[0],a:+x[1]||0,b:+x[2]||+x[1]||0};
-      h+='<button type="button" class="row" aria-pressed="false" data-k="'+esc(key)+'" data-t="'+esc((x[0]+' '+c.n+' '+c.e).toLowerCase())+'"><span class="tick">✓</span><span class="nm">'+esc(x[0])+'</span><span class="pr">'+pr(+x[1]||0,+x[2]||0)+'</span></button>';
+      h+='<button type="button" class="row" aria-pressed="false" data-k="'+esc(key)+'" data-t="'+esc((x[0]+' '+c.n+' '+c.e).toLowerCase())+'"><span class="tick">✓</span><span class="ic">'+ico(x[0]+' '+c.n)+'</span><span class="nm">'+esc(x[0])+'</span><span class="pr">'+pr(+x[1]||0,+x[2]||0)+'</span></button>';
     });
     h+='</div></div>';
   });
