@@ -7,7 +7,7 @@ var SUFFIX='</body></html>';
 var FONT='https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=DM+Sans:wght@400;500;700&display=swap';
 var CLOSE_S='<'+'/script>';
 var S=JSON.parse(document.getElementById('site-data').textContent);
-function applyTheme(){var q=(location.search.match(/theme=(\w+)/)||[])[1];document.documentElement.dataset.theme=q||S.theme||'wine'}
+function applyTheme(){var q=(location.search.match(/theme=(\w+)/)||[])[1];document.documentElement.dataset.theme=q||(location.pathname.indexOf('/admin')===0&&S.theme)||'wine'}
 applyTheme();
 
 var $=function(id){return document.getElementById(id)};
