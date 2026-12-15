@@ -202,7 +202,17 @@ f.addEventListener('change',function(e){
   errEl.textContent='';sync();
 });
 f.addEventListener('input',function(){sync()});
-waBtn.addEventListener('click',function(e){var b=build();if(b.err){e.preventDefault();errEl.textContent=b.err}else{sync()}});
+waBtn.addEventListener('click',function(e){var b=build();if(b.err){e.preventDefault();errEl.textContent=b.err}else{sync();saveBooking()}});
+function saveBooking(){
+  try{
+    var lastK=f.dataset.sent,nowK=[dEl.value,chosenT,$('n').value,$('ph').value,svSel.value].join('|');
+    if(lastK===nowK)return;f.dataset.sent=nowK;
+    var its=Object.keys(sel).map(function(k){var it=items[k];return it?it.n:''}).filter(Boolean).join(', ');
+    fetch('/api/book',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({cat:curCat(),service:svSel.value,items:curCat()==='salon'?its:'',date:dEl.value,time:chosenT,name:$('n').value,phone:$('ph').value,notes:$('m').value,website:($('hp')||{}).value||''})}).catch(function(){});
+  }catch(x){}
+}
+/* confirmed bookings from the studio desk grey out taken slots */
+if(location.pathname.indexOf('/admin')!==0){fetch('/api/slots').then(function(r){return r.json()}).then(function(j){(j.taken||[]).forEach(function(k){taken[k]=1});renderSlots()}).catch(function(){})}
 cp.addEventListener('click',function(){
   var b=build();if(b.err){errEl.textContent=b.err;return}
   var done=function(){cp.textContent='Copied';setTimeout(function(){cp.textContent='Copy message'},1800)};

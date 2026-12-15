@@ -1,0 +1,111 @@
+<!doctype html><html lang="en" data-theme="wine"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Studio desk · Makeup by Shakila</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@500;600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#2b0813;--card:#3a0b17;--card2:#45101e;--ink:#f6ece1;--mut:#c9aaa0;--gold:#d9a679;--line:rgba(217,166,121,.22);--ok:#7fd1a0;--warn:#f0b86e;--bad:#ff8a8a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Outfit,system-ui,sans-serif}
+h1,h2,h3{font-family:'Bodoni Moda',Georgia,serif;font-weight:500;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+header{position:sticky;top:0;z-index:5;background:rgba(43,8,19,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:12px;height:60px}
+header h1{font-size:20px;flex:1}header h1 small{display:block;font:500 10px Outfit;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.btn{border:1px solid var(--line);background:transparent;border-radius:999px;padding:8px 16px;cursor:pointer;color:var(--ink);text-decoration:none;display:inline-block;font-size:14px}
+.btn:hover{border-color:var(--gold)}.btn.fill{background:var(--gold);color:#2b0813;border-color:var(--gold);font-weight:600}.btn.sm{padding:5px 12px;font-size:13px}.btn.red{color:var(--bad)}
+#login{max-width:360px;margin:12vh auto;padding:28px;background:var(--card);border:1px solid var(--line);border-radius:18px;text-align:center}
+#login input{width:100%;padding:12px 14px;margin:16px 0 10px;border-radius:12px;border:1px solid var(--line);background:#2b0813}
+.err{color:var(--bad);min-height:20px;font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:18px 0}
+.st{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer}.st b{display:block;font:500 26px 'Bodoni Moda',serif;color:var(--gold)}.st span{font-size:12px;color:var(--mut);letter-spacing:.06em;text-transform:uppercase}.st.on{border-color:var(--gold)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}.bar input,.bar select{padding:9px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card)}.bar input{flex:1;min-width:160px}
+.day{margin:20px 0 8px;font:500 12px Outfit;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.bk{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:10px;display:grid;gap:8px}
+.bk.new{border-left:4px solid var(--warn)}.bk.confirmed{border-left:4px solid var(--ok)}.bk.cancelled,.bk.no-show{opacity:.7;border-left:4px solid var(--bad)}.bk.done{border-left:4px solid var(--mut)}
+.top{display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap}.top h3{font-size:19px;flex:1;min-width:140px}
+.tag{font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:3px 10px;border-radius:999px;border:1px solid var(--line);color:var(--gold)}
+.meta{color:var(--mut);font-size:14px}.meta b{color:var(--ink);font-weight:500}.note{background:#2b0813;border-radius:10px;padding:8px 10px;font-size:14px;white-space:pre-wrap}
+.acts{display:flex;flex-wrap:wrap;gap:6px}
+.empty{text-align:center;color:var(--mut);padding:50px 10px}
+dialog{border:1px solid var(--gold);border-radius:18px;background:var(--card);color:var(--ink);width:min(480px,94vw);padding:22px}dialog::backdrop{background:rgba(0,0,0,.6)}
+dialog label{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-top:10px}
+dialog input,dialog select,dialog textarea{width:100%;margin-top:4px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#2b0813;text-transform:none;letter-spacing:0}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--gold);color:#2b0813;padding:9px 18px;border-radius:999px;font-weight:600;opacity:0;transition:.3s;pointer-events:none}#toast.on{opacity:1}
+@media(max-width:560px){.row2{grid-template-columns:1fr}header .hide{display:none}}
+</style></head><body>
+<div id="login"><h1>Studio desk</h1><p class="meta">Makeup by Shakila · private</p><form id="lf"><input id="pw" type="password" placeholder="Password" autocomplete="current-password" aria-label="Password"><div class="err" id="le"></div><button class="btn fill" style="width:100%">Open desk</button></form></div>
+<div id="app" hidden>
+<header><div class="wrap"><h1>Studio desk<small>Bookings &amp; appointments</small></h1><button class="btn sm fill" id="add">+ Add booking</button><a class="btn sm hide" href="/admin" target="_blank">Edit website</a><a class="btn sm hide" href="/" target="_blank">View site</a><button class="btn sm" id="out">Log out</button></div></header>
+<main class="wrap">
+<div class="stats" id="stats"></div>
+<div class="bar"><input id="q" placeholder="Search name, phone, service…" aria-label="Search"><select id="cat" aria-label="Category"><option value="">All categories</option><option value="makeup">Makeup Studio</option><option value="salon">Beauty Salon</option></select><select id="when" aria-label="When"><option value="">Any date</option><option value="today">Today</option><option value="upcoming">Upcoming</option><option value="past">Past</option></select><button class="btn sm" id="csv">Export CSV</button><button class="btn sm" id="ref">Refresh</button></div>
+<div id="list"></div>
+</main></div>
+<dialog id="dlg"><form id="df" method="dialog"><h2 id="dt">Booking</h2>
+<label>Name<input id="f_name" required></label><div class="row2"><label>Phone<input id="f_phone" type="tel"></label><label>Category<select id="f_cat"><option value="makeup">Makeup Studio</option><option value="salon">Beauty Salon</option></select></label></div>
+<label>Service<input id="f_service"></label><div class="row2"><label>Date<input id="f_date" type="date" required></label><label>Time<input id="f_time" placeholder="e.g. 10:00"></label></div>
+<label>Status<select id="f_status"><option value="new">New</option><option value="confirmed">Confirmed</option><option value="done">Done</option><option value="cancelled">Cancelled</option><option value="no-show">No-show</option></select></label>
+<label>Client notes<textarea id="f_notes" rows="2"></textarea></label><label>Your private note<textarea id="f_adm" rows="2"></textarea></label>
+<div class="err" id="fe"></div><div class="acts" style="margin-top:12px"><button class="btn fill" id="save" type="button">Save</button><button class="btn" id="cancel" type="button">Close</button></div></form></dialog>
+<div id="toast"></div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},T=sessionStorage.getItem('shk_mt')||'',B=[],filt='',editing=null,poll;
+function toast(m){var t=$('toast');t.textContent=m;t.classList.add('on');setTimeout(function(){t.classList.remove('on')},1800)}
+function api(p,o){o=o||{};o.headers=Object.assign({'Authorization':'Bearer '+T,'Content-Type':'application/json'},o.headers||{});return fetch(p,o).then(function(r){if(r.status===401){logout();throw new Error('auth')}return r.json()})}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function today(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function logout(){T='';sessionStorage.removeItem('shk_mt');clearInterval(poll);$('app').hidden=true;$('login').hidden=false}
+function show(){$('login').hidden=true;$('app').hidden=false;load();clearInterval(poll);poll=setInterval(load,60000)}
+$('lf').addEventListener('submit',function(e){e.preventDefault();$('le').textContent='';
+ fetch('/api/login',{method:'POST',body:JSON.stringify({password:$('pw').value})}).then(function(r){return r.json().then(function(j){return[r.ok,j]})}).then(function(a){if(!a[0]){$('le').textContent=a[1].error||'Wrong password';return}T=a[1].token;sessionStorage.setItem('shk_mt',T);$('pw').value='';show()}).catch(function(){$('le').textContent='Could not connect'})});
+$('out').onclick=logout;
+function load(){return api('/api/bookings').then(function(j){B=j.bookings||[];render()}).catch(function(e){if(e.message!=='auth')toast('Could not load')})}
+function lbl(t){if(!t)return'time TBC';var p=/^(\d{1,2}):(\d{2})$/.exec(t)||/^(\d{2})(\d{2})$/.exec(t);if(!p)return t;var h=+p[1];return(h%12||12)+':'+p[2]+(h<12?' AM':' PM')}
+function view(){var q=$('q').value.toLowerCase(),c=$('cat').value,w=$('when').value,t=today();
+ return B.filter(function(b){if(filt&&b.status!==filt)return false;if(c&&b.cat!==c)return false;
+  if(w==='today'&&b.date!==t)return false;if(w==='upcoming'&&b.date<t)return false;if(w==='past'&&b.date>=t)return false;
+  if(q&&(b.name+' '+b.phone+' '+b.service+' '+b.notes).toLowerCase().indexOf(q)<0)return false;return true})
+ .sort(function(a,b){return a.date===b.date?(a.time||'').localeCompare(b.time||''):(a.date<b.date?-1:1)})}
+function render(){
+ var t=today(),n={all:B.length};['new','confirmed','done','cancelled','no-show'].forEach(function(s){n[s]=B.filter(function(b){return b.status===s}).length});
+ var td=B.filter(function(b){return b.date===t&&b.status!=='cancelled'}).length;
+ var cards=[['', 'All', n.all],['new','New',n.new],['confirmed','Confirmed',n.confirmed],['done','Done',n.done],['cancelled','Cancelled',n.cancelled]];
+ $('stats').innerHTML='<div class="st" data-t="today"><b>'+td+'</b><span>Today</span></div>'+cards.map(function(c){return'<div class="st'+(filt===c[0]?' on':'')+'" data-f="'+c[0]+'"><b>'+c[2]+'</b><span>'+c[1]+'</span></div>'}).join('');
+ var v=view(),h='',last='';
+ if(!v.length)h='<div class="empty">No bookings here yet.</div>';
+ v.forEach(function(b){
+  if(b.date!==last){last=b.date;var d=new Date(b.date+'T00:00:00');h+='<div class="day">'+(b.date===t?'Today · ':'')+(isNaN(d)?'No date':d.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'}))+'</div>'}
+  var ph=(b.phone||'').replace(/\D/g,'');if(ph.length===10)ph='91'+ph;
+  var msg='Hi '+b.name+', this is Makeup by Shakila. Your '+(b.service||'appointment')+' on '+b.date+' at '+lbl(b.time)+' is '+(b.status==='confirmed'?'confirmed':'noted')+'.';
+  h+='<div class="bk '+b.status+'"><div class="top"><h3>'+esc(b.name)+'</h3><span class="tag">'+esc(b.status)+'</span><span class="tag">'+(b.cat==='salon'?'Salon':'Makeup')+'</span></div>'
+  +'<div class="meta"><b>'+esc(lbl(b.time))+'</b> · '+esc(b.service||'Service not chosen')+(b.phone?' · '+esc(b.phone):'')+(b.source==='manual'?' · added by you':'')+'</div>'
+  +(b.items?'<div class="meta">Selected: '+esc(b.items)+'</div>':'')
+  +(b.notes?'<div class="note">'+esc(b.notes)+'</div>':'')+(b.adminNote?'<div class="note" style="border-left:3px solid var(--gold)">'+esc(b.adminNote)+'</div>':'')
+  +'<div class="acts" data-id="'+b.id+'">'
+  +(b.status!=='confirmed'?'<button class="btn sm fill" data-s="confirmed">Confirm</button>':'')
+  +(b.status==='confirmed'?'<button class="btn sm" data-s="done">Mark done</button>':'')
+  +(b.status!=='cancelled'?'<button class="btn sm" data-s="cancelled">Cancel</button>':'')
+  +(b.status==='confirmed'?'<button class="btn sm" data-s="no-show">No-show</button>':'')
+  +(ph?'<a class="btn sm" target="_blank" rel="noopener" href="https://wa.me/'+ph+'?text='+encodeURIComponent(msg)+'">WhatsApp</a><a class="btn sm" href="tel:+'+ph+'">Call</a>':'')
+  +'<button class="btn sm" data-e="1">Edit</button><button class="btn sm red" data-x="1">Delete</button></div></div>'});
+ $('list').innerHTML=h}
+$('stats').onclick=function(e){var s=e.target.closest('.st');if(!s)return;if(s.dataset.t){$('when').value='today';filt=''}else{filt=s.dataset.f;}render()};
+['q','cat','when'].forEach(function(i){$(i).addEventListener('input',render)});
+$('ref').onclick=function(){load().then(function(){toast('Refreshed')})};
+$('list').onclick=function(e){var a=e.target.closest('.acts');if(!a)return;var id=a.dataset.id,b=B.filter(function(x){return x.id===id})[0],bt=e.target.closest('button');if(!bt)return;
+ if(bt.dataset.s){api('/api/bookings',{method:'POST',body:JSON.stringify({action:'update',id:id,patch:{status:bt.dataset.s}})}).then(function(j){if(j.ok){b.status=bt.dataset.s;render();toast('Updated')}else toast(j.error||'Failed')})}
+ else if(bt.dataset.e){open(b)}
+ else if(bt.dataset.x){if(confirm('Delete this booking for '+b.name+'? This cannot be undone.'))api('/api/bookings',{method:'POST',body:JSON.stringify({action:'delete',id:id})}).then(function(j){if(j.ok){B=B.filter(function(x){return x.id!==id});render();toast('Deleted')}else toast('Failed')})}};
+function open(b){editing=b;$('dt').textContent=b?'Edit booking':'Add booking';var v=b||{cat:'makeup',status:'confirmed',date:today()};
+ ['name','phone','cat','service','date','time','status','notes'].forEach(function(k){$('f_'+k).value=v[k]||''});$('f_adm').value=v.adminNote||'';$('fe').textContent='';$('dlg').showModal()}
+$('add').onclick=function(){open(null)};$('cancel').onclick=function(){$('dlg').close()};
+$('save').onclick=function(){var p={};['name','phone','cat','service','date','time','status','notes'].forEach(function(k){p[k]=$('f_'+k).value});p.adminNote=$('f_adm').value;
+ if(!p.name.trim()||!p.date){$('fe').textContent='Name and date are needed';return}
+ var body=editing?{action:'update',id:editing.id,patch:p}:Object.assign({action:'create'},p);
+ api('/api/bookings',{method:'POST',body:JSON.stringify(body)}).then(function(j){if(!j.ok){$('fe').textContent=j.error||'Failed';return}$('dlg').close();toast('Saved');load()})};
+$('csv').onclick=function(){var rows=[['Date','Time','Name','Phone','Category','Service','Status','Client notes','Private note','Created']].concat(view().map(function(b){return[b.date,b.time,b.name,b.phone,b.cat,b.service,b.status,b.notes,b.adminNote,b.created]}));
+ var s=rows.map(function(r){return r.map(function(c){c=String(c==null?'':c);if(/^[=+\-@]/.test(c))c="'"+c;return'"'+c.replace(/"/g,'""')+'"'}).join(',')}).join('\n');
+ var a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+s],{type:'text/csv'}));a.download='bookings-'+today()+'.csv';a.click()};
+if(T)show();
+})();
+</script></body></html>
