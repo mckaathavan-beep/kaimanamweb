@@ -232,10 +232,26 @@ document.addEventListener('click',function(e){
 });
 
 /* ---------- render everything ---------- */
+function renderReels(){
+  var R=S.reels||{},g=R.goddess||[];
+  document.querySelectorAll('[data-reel]').forEach(function(e){
+    var k=e.dataset.reel,id=k==='t'?R.transform:g[+k.slice(1)];id=String(id||'').replace(/[^\w-]/g,'');
+    if(!id){e.style.display='none';return}e.style.display='';
+    var fr=e.querySelector('iframe'),u='https://www.instagram.com/reel/'+id+'/embed';if(fr.getAttribute('src')!==u)fr.setAttribute('src',u);
+    e.querySelector('a').href='https://www.instagram.com/reel/'+id+'/';
+  });
+  var tr=document.getElementById('transformation');if(tr)tr.style.display=(R.transform?'':'none');
+}
 function renderAll(){
-  bindStatic();renderLinks();renderGallery();renderPackages();renderCourses();renderMenu();renderServices();renderSlots();
+  bindStatic();renderReels();renderLinks();renderGallery();renderPackages();renderCourses();renderMenu();renderServices();renderSlots();
 }
 renderAll();route(true);
+/* live preview from the admin page (same site only, inside an iframe) */
+if(window.parent!==window&&/preview=1/.test(location.search)){window.addEventListener('message',function(e){
+  if(e.origin!==location.origin||!e.data)return;
+  if(e.data.shkS){S=e.data.shkS;renderAll()}
+  if(e.data.shkGo){var t=document.querySelector(e.data.shkGo);if(t)t.scrollIntoView({block:'start'})}
+})}
 
 /* ---------- live availability + appointment desk (shared database) ---------- */
 var cl=window.claude;
@@ -280,8 +296,8 @@ function reveal(){if(!('IntersectionObserver' in window))return;
  var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.08});
  document.querySelectorAll('.head,.pk,.mini,.cc,.look,.rv,.door,#gallery figure,.about .wrap>*').forEach(function(n){if(!n.classList.contains('rvl')){n.classList.add('rvl');io.observe(n)}})}
 reveal();
-window.__ready=fetch('/api/content',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){
-  if(j&&j.text&&j.images){Object.keys(j).forEach(function(k){S[k]=j[k]});applyTheme();renderAll()}
+window.__ready=(/preview=1/.test(location.search)?Promise.resolve(null):fetch('/api/content',{cache:'no-store'})).then(function(r){return r.ok?r.json():null}).then(function(j){
+  if(j&&j.text&&j.images){Object.keys(j).forEach(function(k){var v=j[k];S[k]=(v&&typeof v==='object'&&!Array.isArray(v)&&S[k]&&typeof S[k]==='object'&&!Array.isArray(S[k]))?Object.assign({},S[k],v):v});renderAll()}
 }).catch(function(){});
 window.__adminStart=function(token){
   return window.__ready.then(function(){

@@ -1,6 +1,6 @@
 /* Welcome dialog: shows once per visit */
 (function(){
-if(/^\/admin/.test(location.pathname))return;
+if(/^\/admin/.test(location.pathname)||/preview=1/.test(location.search))return;
 try{if(sessionStorage.getItem('shk_welcome'))return}catch(e){}
 var css=document.createElement('style');css.textContent=
 '.wl{position:fixed;inset:0;z-index:100000;display:grid;place-items:center;padding:18px;background:rgba(20,3,8,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;transition:opacity .45s}'+

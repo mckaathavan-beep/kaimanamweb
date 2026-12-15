@@ -1,12 +1,6 @@
 {
   "cleanUrls": true,
   "outputDirectory": "public",
-  "rewrites": [
-    {
-      "source": "/admin",
-      "destination": "/"
-    }
-  ],
   "headers": [
     {
       "source": "/admin",
