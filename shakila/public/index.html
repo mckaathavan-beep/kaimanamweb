@@ -512,6 +512,18 @@ h4,.mini-h b,.ct b,.ct h4,.panel-title b,.dt{font-family:'Bodoni Moda',serif!imp
 .stage .shot{z-index:3;background:radial-gradient(80% 60% at 60% 30%,color-mix(in srgb,var(--ac) 55%,#000) 0%,var(--d3) 60%,var(--d1) 100%);clip-path:polygon(100% 0,58.7% 0.0%,56.9% 2.8%,57.7% 5.6%,55.6% 8.3%,55.8% 11.1%,55.6% 13.9%,55.6% 16.7%,55.6% 19.4%,55.6% 22.2%,55.6% 25.0%,55.6% 27.8%,55.6% 30.6%,55.6% 33.3%,57.3% 36.1%,55.6% 38.9%,55.6% 41.7%,56.3% 44.4%,58.6% 47.2%,59.0% 50.0%,58.5% 52.8%,60.9% 55.6%,58.6% 58.3%,60.4% 61.1%,59.3% 63.9%,57.5% 66.7%,55.6% 69.4%,55.6% 72.2%,57.2% 75.0%,55.6% 77.8%,56.0% 80.6%,56.7% 83.3%,56.1% 86.1%,56.3% 88.9%,55.6% 91.7%,55.6% 94.4%,55.6% 97.2%,56.5% 100.0%,100% 100%)}
 .stage .floor{position:absolute;left:0;right:0;bottom:0;height:7%;background:linear-gradient(#d8c8b0,#c4b196)}
 .stage .cut{position:absolute;z-index:4;right:0;bottom:3.5cqw;height:70%;width:auto;filter:drop-shadow(0 2cqw 2cqw #0008);pointer-events:none}
+.about.meet{padding:80px 0}
+.about.meet .wrap{display:grid!important;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(28px,5vw,72px);align-items:center;max-width:1100px;flex-direction:row!important}
+.about.meet .mphoto{border-radius:26px;overflow:hidden;box-shadow:0 40px 90px -30px #000c;border:1px solid #d9a67955}
+.about.meet .mphoto img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 20%}
+.about.meet .mtag{display:inline-block;padding:7px 16px;border:1px solid var(--hi);border-radius:99px;color:var(--hi);font:500 .72rem 'Outfit',sans-serif;letter-spacing:.2em;text-transform:uppercase}
+.about.meet h3{font:400 clamp(2.4rem,5vw,4rem)/1.05 'Bodoni Moda',serif;color:#f6ece1;margin:18px 0 18px}
+.about.meet h3 em{font-family:'Pinyon Script',cursive;font-style:normal;color:var(--hi);font-size:1.15em}
+.about.meet p{color:#f6ece1d9;font:400 1.02rem/1.7 'Outfit',sans-serif;margin:0 0 14px;max-width:56ch}
+.mstat{display:flex;gap:30px;margin:24px 0 8px;padding:18px 0;border-block:1px solid #d9a67940}
+.mstat b{display:block;font:400 1.7rem 'Bodoni Moda',serif;color:var(--hi)}.mstat small{color:#f6ece1b3;font-size:.78rem}
+.about.meet .pbtn2{justify-content:flex-start}
+@media(max-width:760px){.about.meet .wrap{grid-template-columns:minmax(0,1fr)!important}.mstat{gap:18px}}
 </style></head><body>
 <header>
   <div class="wrap">
@@ -552,11 +564,17 @@ h4,.mini-h b,.ct b,.ct h4,.panel-title b,.dt{font-family:'Bodoni Moda',serif!imp
 
 
 
-<section class="about prof" id="about"><div class="wrap">
-  <div class="stage">
-    <img class="fart" data-img="founderart" src="/img/founder_art.jpg" alt="Shakila, makeup artist and founder, stepping out of the page">
+<section class="about prof meet" id="about"><div class="wrap">
+  <div class="mphoto"><img data-img="portrait" src="/img/founder2.jpg" alt="Shakila, makeup artist and founder of Divine Beauty salon, Madurai"></div>
+  <div class="mtext">
+    <span class="mtag">Meet the founder</span>
+    <h3>Hi, I&rsquo;m <em>Shakila.</em></h3>
+    <p>I&rsquo;m a makeup artist and hair stylist from Madurai, and the founder of Divine Beauty salon. Bridal, goddess and HD looks are my speciality, from the first idea of your look to the last touch before you walk out.</p>
+    <p>My promise is simple: you should look like the best version of yourself and feel completely at ease. Every bride gets a calm chair, honest advice on what suits her skin and outfit, and a finish that lasts through the ceremony and the photos.</p>
+    <p>At the salon the same care goes into facials, hair colour, keratin and everyday grooming. Through my academy, I also teach others who dream of becoming professional makeup artists.</p>
+    <div class="mstat"><div><b data-bind="stats.rating"></b><small>Google rating</small></div><div><b data-bind="stats.followers"></b><small>Instagram family</small></div><div><b data-bind="stats.posts"></b><small>Posts of work</small></div></div>
+    <div class="pbtn2"><a class="js-wa" data-text="Hi Shakila, I would like to book." href="#" target="_blank" rel="noopener">Book on WhatsApp</a><a href="https://www.instagram.com/makeupby_shakila_/" target="_blank" rel="noopener">Follow on Instagram</a></div>
   </div>
-  <div class="pbtn2"><a href="https://www.instagram.com/makeupby_shakila_/" target="_blank" rel="noopener">Follow on Instagram</a><a class="js-wa" data-text="Hi Shakila, I would like to book." href="#" target="_blank" rel="noopener">Book on WhatsApp</a></div>
 </div></section>
 
 <section class="doors" id="choose"><div class="wrap">
