@@ -349,7 +349,7 @@ em,.hl{font-style:italic;color:var(--hi)}
 .head p{text-align:center;margin-left:auto;margin-right:auto}
 .ticker{background:var(--pinkd)!important}
 .hnav{display:flex;gap:22px;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}.hnav a{color:var(--ink);text-decoration:none}.hnav a:hover{color:var(--pink)}
-@media(max-width:1000px){.hnav{display:none}}
+@media(max-width:1260px){.hnav{display:none}}
 .hero2{min-height:88vh;display:grid;align-items:center;text-align:center}
 .hero2 .wrap{display:flex!important;flex-direction:column;align-items:center;gap:40px}
 .hero2 h1{font-size:clamp(56px,10vw,128px)!important}
@@ -551,14 +551,28 @@ h4,.mini-h b,.ct b,.ct h4,.panel-title b,.dt{font-family:'Bodoni Moda',serif!imp
 .mpanel[hidden]{display:none}
 .mpanel a{padding:15px 4px;border-bottom:1px solid #5c1a2c;color:#f6ece1;text-decoration:none;font:500 .95rem 'Outfit',sans-serif;letter-spacing:.14em;text-transform:uppercase}
 .mpanel a.mwa{margin-top:14px;border:0;border-radius:99px;background:#d9a679;color:#2a0711;text-align:center;letter-spacing:.04em;text-transform:none}
-@media(max-width:1000px){.burger{display:flex}body>header .wrap{gap:8px}}
+@media(max-width:1260px){.burger{display:flex}body>header .wrap{gap:8px}}
 @media(max-width:420px){.tab{padding:7px 12px!important}.logo{font-size:.9rem!important}}
+.hnav{align-items:center;gap:20px!important}
+.dd{position:relative}.dd>button{background:none;border:0;padding:0;font:inherit;letter-spacing:inherit;text-transform:inherit;color:var(--ink);cursor:pointer;font-size:.72rem;letter-spacing:.28em;font-weight:500;text-transform:uppercase}
+.dd>button i{font-style:normal;font-size:.8em;opacity:.7}
+.ddm{position:absolute;left:-14px;top:100%;min-width:190px;padding:10px 6px 8px;margin-top:14px;background:#2b0813;border:1px solid #5c1a2c;border-radius:14px;box-shadow:0 24px 40px -16px #000d;display:none;flex-direction:column;z-index:60}
+.ddm:before{content:"";position:absolute;left:0;right:0;top:-16px;height:16px}
+.ddm a{padding:11px 14px;border-radius:10px;letter-spacing:.14em!important;white-space:nowrap}.ddm a:hover{background:#7d1a2f55}
+.dd:hover .ddm,.dd:focus-within .ddm,.dd.open .ddm{display:flex}
+.sub-head[id]{scroll-margin-top:96px}
+@media(max-width:1180px){.hnav{gap:14px!important}}
+.mpanel .mg{padding:15px 4px 6px;border-bottom:0;color:#d9a679;font:500 .8rem 'Outfit',sans-serif;letter-spacing:.2em;text-transform:uppercase}
+.mpanel a.ms{padding:11px 4px 11px 22px;font-size:.85rem;letter-spacing:.1em;border-bottom:1px solid #3d1120}
+.hnav>a,.dd>button{white-space:nowrap}.hnav>a,.dd>button{letter-spacing:.18em!important}
+@media(max-width:1180px){.hnav>a,.dd>button{letter-spacing:.1em!important}}
+body>header .wrap{max-width:1340px}
 </style></head><body>
 <header>
   <div class="wrap">
     <a class="logo" href="#top"><span class="lg">Makeup by </span><b>Shakila</b></a>
     <div class="tabs" role="tablist" aria-label="Category"><a class="tab on" href="#makeup" data-go="makeup" role="tab">Makeup</a><a class="tab" href="#salon" data-go="salon" role="tab">Salon</a></div>
-    <nav class="hnav"><a href="#reviews">Reviews</a><a href="#about">About</a><a href="#packages">Packages</a><a href="#work">Portfolio</a><a href="#academy">Academy</a><a href="#book">Contact</a></nav><a class="btn sm hbook js-wa" href="#" target="_blank" rel="noopener">WhatsApp</a>
+    <nav class="hnav"><a href="#reviews">Reviews</a><a href="#about">About</a><div class="dd"><button type="button" aria-haspopup="true">Wedding packages <i>&#9662;</i></button><div class="ddm"><a href="#packages">Brides</a><a href="#bridesmaid">Bridesmaid</a><a href="#groom">Groom</a></div></div><div class="dd"><button type="button" aria-haspopup="true">Course details <i>&#9662;</i></button><div class="ddm"><a href="#c-makeup">Makeup</a><a href="#c-salon">Salon services</a></div></div><a href="#work">Portfolio</a><a href="#book">Contact</a></nav><a class="btn sm hbook js-wa" href="#" target="_blank" rel="noopener">WhatsApp</a>
   </div>
 </header>
 

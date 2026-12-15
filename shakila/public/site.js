@@ -55,7 +55,7 @@ function renderPackages(){
   });
   h+='</div>';
   S.sessions.forEach(function(g){
-    h+='<div class="sub-head"><h3>'+titleEm(g.title)+'</h3></div><div class="mini-grid">'+g.list.map(function(m){return '<article class="mini"><div class="mini-h"><h4>'+esc(m.title)+'</h4><b>'+fmt(m.price)+'</b></div><ul>'+m.items.map(function(i){return '<li>'+esc(i)+'</li>'}).join('')+'</ul><button class="btn sm" type="button" data-book="makeup|'+esc(g.title)+'">Book</button></article>'}).join('')+'</div>';
+    h+='<div class="sub-head"'+(/groom/i.test(g.title)?' id="groom"':/bridesmaid/i.test(g.title)?' id="bridesmaid"':'')+'><h3>'+titleEm(g.title)+'</h3></div><div class="mini-grid">'+g.list.map(function(m){return '<article class="mini"><div class="mini-h"><h4>'+esc(m.title)+'</h4><b>'+fmt(m.price)+'</b></div><ul>'+m.items.map(function(i){return '<li>'+esc(i)+'</li>'}).join('')+'</ul><button class="btn sm" type="button" data-book="makeup|'+esc(g.title)+'">Book</button></article>'}).join('')+'</div>';
   });
   h+='<div class="terms"><div class="eyebrow">Before you book</div><div class="tgrid">'+S.terms.map(function(t){return '<div><b>'+esc(t.t)+'</b><span>'+esc(t.d)+'</span></div>'}).join('')+'</div>'+(S.noref?'<p class="noref">'+esc(S.noref)+'</p>':'')+'</div>';
   $('pkgs').innerHTML=h;
@@ -65,7 +65,7 @@ function renderPackages(){
 function renderCourses(){
   var h='';
   S.courses.forEach(function(g,gi){
-    h+='<div class="sub-head'+(gi===0?' first':'')+'"><h3>'+titleEm(g.title)+'</h3></div><div class="cc-grid">'+g.list.map(function(c){
+    h+='<div class="sub-head'+(gi===0?' first':'')+'" id="'+(gi===0?'c-makeup':'c-salon')+'"><h3>'+titleEm(g.title)+'</h3></div><div class="cc-grid">'+g.list.map(function(c){
       return '<article class="cc"><div class="ct"><h4>'+esc(c.title)+'</h4><b>'+fmt(c.fee)+'</b></div>'+(c.dur?'<div class="cd">'+esc(c.dur)+'</div>':'')+'<details'+(c.open?' open':'')+'><summary>What you learn</summary><ul>'+c.items.map(function(i){return '<li>'+esc(i)+'</li>'}).join('')+'</ul></details><button class="btn sm" type="button" data-book="makeup|Course: '+esc(c.title)+'">Enquire</button></article>';
     }).join('')+'</div>';
     if(gi===0&&S.comp&&S.comp.length)h+='<div class="comp"><div class="eyebrow">Complimentary classes</div><div class="chips2">'+S.comp.map(function(x){return '<span>'+esc(x)+'</span>'}).join('')+'</div></div>';
@@ -135,7 +135,7 @@ function route(first){
   var h=decodeURIComponent(location.hash.slice(1)),el=h&&document.getElementById(h);
   if(!el){if(first)show('makeup');return}
   var p=el.closest('.panel');if(p)show(p.id.slice(2));
-  setTimeout(function(){el.scrollIntoView({behavior:'smooth',block:'start'})},30);
+  setTimeout(function(){el.scrollIntoView({behavior:'smooth',block:'start'})},30);[1800,3600].forEach(function(t){setTimeout(function(){if(location.hash.slice(1)===h&&Math.abs(el.getBoundingClientRect().top-(el.classList.contains('sub-head')?96:64))>40)el.scrollIntoView({block:'start'})},t)});
 }
 window.addEventListener('hashchange',function(){route(false)});
 document.addEventListener('click',function(e){
