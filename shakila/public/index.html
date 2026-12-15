@@ -544,6 +544,15 @@ h4,.mini-h b,.ct b,.ct h4,.panel-title b,.dt{font-family:'Bodoni Moda',serif!imp
 @media(max-width:700px){.lg{display:inline!important}.logo{font-size:1.02rem!important;letter-spacing:-.02em!important}header .wrap,.nav{gap:8px}}
 @media(max-width:380px){.logo{font-size:.92rem!important}}
 .logo,.logo b,.logo .lg{color:#fff!important}
+.burger{display:none;width:42px;height:42px;border:1px solid #d9a67966;border-radius:50%;background:transparent;cursor:pointer;flex:none;padding:0;align-items:center;justify-content:center;flex-direction:column;gap:4px}
+.burger i{display:block;width:18px;height:2px;border-radius:2px;background:#f6ece1;transition:transform .25s,opacity .2s}
+.mopen .burger i:nth-child(1){transform:translateY(6px) rotate(45deg)}.mopen .burger i:nth-child(2){opacity:0}.mopen .burger i:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+.mpanel{position:absolute;left:0;right:0;top:100%;background:#2b0813;border-bottom:1px solid #5c1a2c;box-shadow:0 30px 50px -20px #000d;padding:8px 20px 20px;display:flex;flex-direction:column}
+.mpanel[hidden]{display:none}
+.mpanel a{padding:15px 4px;border-bottom:1px solid #5c1a2c;color:#f6ece1;text-decoration:none;font:500 .95rem 'Outfit',sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.mpanel a.mwa{margin-top:14px;border:0;border-radius:99px;background:#d9a679;color:#2a0711;text-align:center;letter-spacing:.04em;text-transform:none}
+@media(max-width:1000px){.burger{display:flex}body>header .wrap{gap:8px}}
+@media(max-width:420px){.tab{padding:7px 12px!important}.logo{font-size:.9rem!important}}
 </style></head><body>
 <header>
   <div class="wrap">
@@ -724,5 +733,6 @@ h4,.mini-h b,.ct b,.ct h4,.panel-title b,.dt{font-family:'Bodoni Moda',serif!imp
 <script src="/site.js"></script>
 <script src="/gridpulse.js" defer></script>
 <script src="/welcome.js" defer></script>
+<script src="/menu.js" defer></script>
 
 </body></html>
