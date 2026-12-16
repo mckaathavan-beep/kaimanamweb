@@ -581,8 +581,12 @@ body>header .wrap{max-width:1340px}
 .flyp .prop{transform-origin:138px 40px;animation:spin .12s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 @media(max-width:700px){.flyp{top:112px}.flyp svg{width:96px}.flyp .bn{font-size:10px;padding:7px 18px 7px 20px}.flyp .rope{width:26px}}
+html body>header .wrap .burger{background:#d9a679;border:2px solid #f3d9b4;box-shadow:0 0 0 0 #d9a679aa;animation:bpulse 2.2s ease-out infinite}
+html body>header .wrap .burger i{background:#3a0b17}
+html body>header .wrap .burger[aria-expanded=true]{animation:none}
+@keyframes bpulse{0%{box-shadow:0 0 0 0 #d9a679bb}70%,100%{box-shadow:0 0 0 13px #d9a67900}}
 @media(max-width:350px){html body>header .wrap{gap:4px!important;padding-left:10px!important;padding-right:10px!important}html body>header .wrap .logo{font-size:.84rem!important}html body>header .wrap .tabs{font-size:.78rem}html body>header .wrap .tabs *{padding-left:8px!important;padding-right:8px!important}html body>header .wrap .burger{width:36px!important;height:36px!important}}
-@media(prefers-reduced-motion:reduce){.flyp{animation:none!important;left:20px}.flyp .bob,.flyp .bn,.flyp .prop{animation:none!important}}
+@media(prefers-reduced-motion:reduce){html body>header .wrap .burger{animation:none}.flyp{animation:none!important;left:20px}.flyp .bob,.flyp .bn,.flyp .prop{animation:none!important}}
 </style></head><body>
 <header>
   <div class="wrap">
