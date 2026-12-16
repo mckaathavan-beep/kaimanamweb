@@ -581,12 +581,17 @@ body>header .wrap{max-width:1340px}
 .flyp .prop{transform-origin:138px 40px;animation:spin .12s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 @media(max-width:700px){.flyp{top:112px}.flyp svg{width:96px}.flyp .bn{font-size:10px;padding:7px 18px 7px 20px}.flyp .rope{width:26px}}
-html body>header .wrap .burger{background:#d9a679;border:2px solid #f3d9b4;box-shadow:0 0 0 0 #d9a679aa;animation:bpulse 2.2s ease-out infinite}
+html body>header .wrap .burger{width:46px;height:46px;background:#d9a679;border:2px solid #f3d9b4;box-shadow:0 0 0 0 #d9a679aa;animation:bpulse 2.2s ease-out infinite,bjump 5s ease-in-out infinite}
 html body>header .wrap .burger i{background:#3a0b17}
 html body>header .wrap .burger[aria-expanded=true]{animation:none}
-@keyframes bpulse{0%{box-shadow:0 0 0 0 #d9a679bb}70%,100%{box-shadow:0 0 0 13px #d9a67900}}
-@media(max-width:350px){html body>header .wrap{gap:4px!important;padding-left:10px!important;padding-right:10px!important}html body>header .wrap .logo{font-size:.84rem!important}html body>header .wrap .tabs{font-size:.78rem}html body>header .wrap .tabs *{padding-left:8px!important;padding-right:8px!important}html body>header .wrap .burger{width:36px!important;height:36px!important}}
-@media(prefers-reduced-motion:reduce){html body>header .wrap .burger{animation:none}.flyp{animation:none!important;left:20px}.flyp .bob,.flyp .bn,.flyp .prop{animation:none!important}}
+@keyframes bpulse{0%{box-shadow:0 0 0 0 #d9a679cc,0 0 0 0 #d9a67966}70%{box-shadow:0 0 0 14px #d9a67900,0 0 0 26px #d9a67900}100%{box-shadow:0 0 0 14px #d9a67900,0 0 0 26px #d9a67900}}
+@keyframes bjump{0%,78%,100%{transform:none}84%{transform:translateY(-7px) scale(1.14)}90%{transform:translateY(0) scale(1)}94%{transform:translateY(-3px) scale(1.06)}}
+.mtip{position:absolute;right:10px;top:calc(100% + 12px);z-index:200;background:#d9a679;color:#3a0b17;font:600 13px/1.2 Outfit,sans-serif;padding:9px 14px;border-radius:12px;box-shadow:0 8px 22px #0008;animation:tipin .5s ease-out,tipbob 1.3s ease-in-out .5s infinite;pointer-events:none}
+.mtip:before{content:;position:absolute;right:16px;top:-7px;border:7px solid transparent;border-top:0;border-bottom-color:#d9a679}
+@keyframes tipin{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+@keyframes tipbob{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+@media(max-width:350px){html body>header .wrap{gap:4px!important;padding-left:10px!important;padding-right:10px!important}html body>header .wrap .logo{font-size:.84rem!important}html body>header .wrap .tabs{font-size:.78rem}html body>header .wrap .tabs *{padding-left:8px!important;padding-right:8px!important}html body>header .wrap .burger{width:40px!important;height:40px!important}}
+@media(prefers-reduced-motion:reduce){.mtip{animation:none}html body>header .wrap .burger{animation:none}.flyp{animation:none!important;left:20px}.flyp .bob,.flyp .bn,.flyp .prop{animation:none!important}}
 </style></head><body>
 <header>
   <div class="wrap">
