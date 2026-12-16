@@ -567,6 +567,22 @@ h4,.mini-h b,.ct b,.ct h4,.panel-title b,.dt{font-family:'Bodoni Moda',serif!imp
 .hnav>a,.dd>button{white-space:nowrap}.hnav>a,.dd>button{letter-spacing:.18em!important}
 @media(max-width:1180px){.hnav>a,.dd>button{letter-spacing:.1em!important}}
 body>header .wrap{max-width:1340px}
+</style><style id="fly-css">
+.hero2{position:relative}
+.flylane{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:30}
+.flyp{display:flex;position:absolute;left:-520px;top:96px;align-items:center;white-space:nowrap;pointer-events:none;will-change:transform;animation:flyx 24s linear infinite}
+.flyp .bob{display:flex;align-items:center;animation:bob 3.2s ease-in-out infinite}
+@keyframes flyx{from{transform:translateX(0)}to{transform:translateX(calc(100vw + 1040px))}}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-12px) rotate(1.5deg)}}
+.flyp .bn{flex:none;white-space:nowrap;position:relative;padding:9px 26px 9px 26px;background:linear-gradient(180deg,#f3d9b4,#d9a679);color:#3a0b17;font:600 13px/1 Outfit,sans-serif;letter-spacing:.12em;text-transform:uppercase;box-shadow:0 6px 18px #0006;clip-path:polygon(0 0,100% 0,calc(100% - 12px) 50%,100% 100%,0 100%,12px 50%);animation:wave 1.6s ease-in-out infinite;transform-origin:right center}
+@keyframes wave{0%,100%{transform:skewY(0)}50%{transform:skewY(2.2deg)}}
+.flyp .rope{flex:none;width:46px;height:2px;background:#f6ece1aa}
+.flyp svg{flex:none;width:200px;height:auto;filter:drop-shadow(0 8px 10px #0007)}
+.flyp .prop{transform-origin:138px 40px;animation:spin .12s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:700px){.flyp{top:112px}.flyp svg{width:96px}.flyp .bn{font-size:10px;padding:7px 18px 7px 20px}.flyp .rope{width:26px}}
+@media(max-width:350px){html body>header .wrap{gap:4px!important;padding-left:10px!important;padding-right:10px!important}html body>header .wrap .logo{font-size:.84rem!important}html body>header .wrap .tabs{font-size:.78rem}html body>header .wrap .tabs *{padding-left:8px!important;padding-right:8px!important}html body>header .wrap .burger{width:36px!important;height:36px!important}}
+@media(prefers-reduced-motion:reduce){.flyp{animation:none!important;left:20px}.flyp .bob,.flyp .bn,.flyp .prop{animation:none!important}}
 </style></head><body>
 <header>
   <div class="wrap">
@@ -577,7 +593,7 @@ body>header .wrap{max-width:1340px}
 </header>
 
 <main id="top">
-<div class="hero2">
+<div class="hero2"><div class="flylane" aria-hidden="true"><div class="flyp"><div class="bob"><span class="bn">Makeup by Shakila &middot; Bridal &amp; Salon</span><span class="rope"></span><svg viewBox="0 0 170 80" aria-hidden="true"><g><path d="M6 46 L22 30 L30 34 L26 46Z" fill="#b9854f"/><path d="M14 40 L40 34 L120 34 C146 34 160 42 160 48 C160 56 146 60 120 60 L40 60 C26 60 14 54 6 46Z" fill="#f6ece1"/><path d="M40 60 L120 60 C146 60 160 56 160 48 L40 48Z" fill="#e6cfbf"/><rect x="62" y="40" width="10" height="9" rx="3" fill="#7d1a2f"/><rect x="78" y="40" width="10" height="9" rx="3" fill="#7d1a2f"/><rect x="94" y="40" width="10" height="9" rx="3" fill="#7d1a2f"/><path d="M118 36 C132 36 142 40 148 46 L118 46Z" fill="#7d1a2f"/><path d="M60 48 L96 16 L108 16 L92 48Z" fill="#d9a679"/><path d="M60 52 L92 74 L102 74 L90 52Z" fill="#b9854f"/><rect x="159" y="42" width="5" height="12" rx="2" fill="#3a0b17"/><g class="prop"><rect x="158" y="26" width="3" height="28" rx="1.5" fill="#3a0b17" transform="translate(0,0)"/></g></g></svg></div></div></div>
   <div class="wrap">
     <div>
       <span class="pill" data-bind="text.tag"></span>
