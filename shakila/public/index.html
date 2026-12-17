@@ -590,6 +590,12 @@ html body>header .wrap .burger[aria-expanded=true]{animation:none}
 .mtip:before{content:;position:absolute;right:16px;top:-7px;border:7px solid transparent;border-top:0;border-bottom-color:#d9a679}
 @keyframes tipin{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
 @keyframes tipbob{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+/* readability: labels and intro text on the dark wine background */
+html body :where(.eyebrow,.mtag,.panel-title .eyebrow){color:#e8b98a!important}
+html body .head:before{color:#e8b98a!important}
+html body .book :where(.hint,label,.lbl){color:#f0dfd3!important}
+html body .book > .wrap p,html body .book .wrap > div > p{color:#f0dfd3!important}
+html body :where(.head p,.menu .tip){color:#ead8cc!important}
 /* academy: readable white text, trendy sans font */
 html body .academy :where(p,li,summary,span,small,div,h4,label){color:#fff!important;font-family:'Playfair Display',Georgia,serif!important;font-weight:500!important}
 html body .academy .head:before{color:#fff!important;font-family:'Playfair Display',Georgia,serif!important;letter-spacing:.28em;font-weight:600!important;opacity:.95}
