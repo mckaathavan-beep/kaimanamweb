@@ -298,7 +298,7 @@ function reveal(){if(!('IntersectionObserver' in window))return;
 reveal();
 window.__ready=(/preview=1/.test(location.search)?Promise.resolve(null):fetch('/api/content',{cache:'no-store'})).then(function(r){return r.ok?r.json():null}).then(function(j){
   if(j&&j.text&&j.images){Object.keys(j).forEach(function(k){var v=j[k];S[k]=(v&&typeof v==='object'&&!Array.isArray(v)&&S[k]&&typeof S[k]==='object'&&!Array.isArray(S[k]))?Object.assign({},S[k],v):v});renderAll()}
-}).catch(function(){});
+}).catch(function(){}).then(function(){document.documentElement.classList.remove('ld')});
 window.__adminStart=function(token){
   return window.__ready.then(function(){
     function call(path,body,type){return fetch(path,{method:'POST',headers:{'authorization':'Bearer '+token,'content-type':type},body:body})}
